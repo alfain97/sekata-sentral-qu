@@ -118,6 +118,26 @@ function renderKenali() {
   $('#stat').innerHTML = S.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
 }
 
+/* ================= buku pengurusan digital ================= */
+const ADA_BUKU = typeof BUKU !== 'undefined';
+const halK = n => `assets/buku/t/${String(n).padStart(3, '0')}.webp`;
+const kadBab = ([no, t, a, b]) => `<a class="bkb" href="buku.html#m=${a}" aria-label="${no ? 'Bab ' + no + ': ' : ''}${esc(t)}, muka surat ${a} hingga ${b}. Baca dalam buku digital">
+  <span class="im"><img src="${halK(a)}" alt="" loading="lazy" width="220" height="311"></span>
+  <span class="tx"><span class="n">${no ? 'BAB ' + no : 'BUKU'}</span><b>${esc(t)}</b><small>m/s ${a}${b > a ? '–' + b : ''}</small></span></a>`;
+function renderBuku() {
+  if (!ADA_BUKU) return;
+  const s = store.get('sk-buku-ms', 1), bab = BUKU.bab.filter(b => b[0]).length;
+  $('#buku').innerHTML = `<div class="bkh">
+    <a class="kulit" href="buku.html#m=1" aria-label="Buka Buku Pengurusan SeKATA 2027 dari kulit"><img src="assets/buku/001.webp" alt="Kulit Buku Pengurusan SeKATA 2027" loading="lazy" width="1240" height="1754"></a>
+    <div class="tx"><span class="tag"><img src="assets/logo.png" alt=""> <em>EDISI</em> DIGITAL 2027</span>
+      <h2 id="h-buku">Buku Pengurusan SeKATA 2027</h2>
+      <div class="meta"><span class="hl">Baharu</span><span>${BUKU.hal.length} halaman</span><span>${bab} bab</span><span class="bx">MySG</span></div>
+      <p>Rujukan rasmi pengurusan sekolah dalam bentuk digital: profil dan hala tuju, direktori staf, carta organisasi, jawatankuasa dan bidang tugas setiap unit, ketetapan pelaksanaan serta Indeks Siapa Buat Apa. Baca seperti buku sebenar, cari mana-mana nama atau tugas, dan zum setiap halaman.</p>
+      <div class="btns"><a class="bt w" href="buku.html#m=1">${I.play}Baca sekarang</a>
+        ${s > 1 ? `<a class="bt g" href="buku.html#m=${s}">Sambung m/s ${s}</a>` : `<a class="bt g" href="buku.html#m=126">Indeks Siapa Buat Apa</a>`}</div></div></div>
+    ${baris('Bab dalam buku', BUKU.bab.map(kadBab).join(''), 'Pilih bab untuk terus membaca')}`;
+}
+
 /* ================= carta organisasi ================= */
 const kadCarta = ([id, t, d, sb]) => `<button type="button" class="ct" data-carta="${id}" aria-label="${esc(t)}. ${esc(d)}. Buka carta">
   <span class="im"><img src="assets/carta/${id}-k.webp" alt="" loading="lazy"></span>
@@ -324,7 +344,7 @@ function modalStaf(n) {
 
 /* ================= carian ================= */
 const CR = $('#cari'), Q = $('#q');
-const KATA = ['Panitia', 'Kelab', 'Tahun', 'Carta', 'Mesyuarat', 'Sumatif', 'Disiplin', 'PIBG'];
+const KATA = ['Panitia', 'Kelab', 'Tahun', 'Carta', 'Jawatankuasa', 'Sumatif', 'Disiplin', 'PIBG'];
 function bukaCari(q = '') {
   CR.classList.add('on'); document.body.style.overflow = 'hidden';
   Q.value = q; cari(); Q.focus();
@@ -338,11 +358,13 @@ function cari() {
   const it = ITEMS.filter(i => ok(norm(`${i.t} ${i.full} ${i.unit} ${i.us} ${i.baris} ${i.p ? staf(i.p).nama : ''}`)));
   const st = STAF.filter(s => ok(norm(`${s.nama} ${s.jawatan} ${s.sidang} ${(TUGAS[s.n] || []).join(' ')}`)));
   const ca = CARTA.filter(c => ok(norm(`carta organisasi ${c[1]} ${c[2]}`)));
+  const bk = ADA_BUKU ? BUKU.hal.map((h, i) => [i + 1, h[0]]).filter((h, i) => ok(norm(BUKU.hal[i][0] + ' ' + BUKU.hal[i][1]))) : [];
   const tk = TK.filter(h => ok(norm(`${h.u.flat().join(' ')} ${h.t.join(' ')} ${h.l} ${BULAN_P[h.dt.getMonth()]}`))).slice(0, 24);
-  $('#cr').innerHTML = (it.length || st.length || tk.length || ca.length)
+  $('#cr').innerHTML = (it.length || st.length || tk.length || ca.length || bk.length)
     ? `${it.length ? `<h3 style="font:700 18px 'Plus Jakarta Sans';margin:6px 0 0">${it.length} folder</h3><div class="cres">${it.map(kad).join('')}</div>` : ''}
        ${st.length ? `<h3 style="font:700 18px 'Plus Jakarta Sans';margin:34px 0 0">${st.length} warga</h3><div class="cres">${st.map(kadStaf).join('')}</div>` : ''}
        ${ca.length ? `<h3 style="font:700 18px 'Plus Jakarta Sans';margin:34px 0 0">${ca.length} carta</h3><div class="cres ccr">${ca.map(kadCarta).join('')}</div>` : ''}
+       ${bk.length ? `<h3 style="font:700 18px 'Plus Jakarta Sans';margin:34px 0 0">${bk.length} halaman dalam Buku Pengurusan</h3><div class="bkr">${bk.slice(0, 18).map(([n, t]) => `<a href="buku.html#m=${n}"><img src="${halK(n)}" alt="" loading="lazy"><span><small>m/s ${n}</small>${esc(t)}</span></a>`).join('')}${bk.length > 18 ? `<a class="lagi" href="buku.html#m=${bk[18][0]}">+${bk.length - 18} lagi dalam buku</a>` : ''}</div>` : ''}
        ${tk.length ? `<h3 style="font:700 18px 'Plus Jakarta Sans';margin:34px 0 0">${tk.length} tarikh dalam takwim</h3><div class="kup" style="flex-wrap:wrap">${tk.map(h => kadHari(h, false)).join('')}</div>` : ''}`
     : `<p class="ckos">Tiada padanan untuk “${esc(Q.value)}”.</p>`;
 }
@@ -355,10 +377,10 @@ const PROF = [
   { id: 'pelawat', av: 'P', nama: 'Pelawat', d: 'Kenali SeKATA', w: '#0ea5b7' },
 ];
 const SUSUN = {
-  guru: ['terkini', 'senarai', 'top', 'pantas', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'kenali', 'kalendar'],
-  ibubapa: ['terkini', 'senarai', 'kalendar', 'pantas', 'hem', 'kenali', 'warga', 'carta', 'kokurikulum', 'kurikulum', 'top', 'pentadbiran'],
-  murid: ['terkini', 'senarai', 'kalendar', 'kokurikulum', 'pantas', 'kenali', 'warga', 'carta', 'hem', 'kurikulum', 'top', 'pentadbiran'],
-  pelawat: ['terkini', 'senarai', 'kenali', 'pantas', 'kalendar', 'warga', 'carta', 'kokurikulum', 'hem', 'kurikulum', 'top', 'pentadbiran'],
+  guru: ['terkini', 'senarai', 'top', 'pantas', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'kenali', 'kalendar'],
+  ibubapa: ['terkini', 'senarai', 'kalendar', 'pantas', 'hem', 'kenali', 'buku', 'warga', 'carta', 'kokurikulum', 'kurikulum', 'top', 'pentadbiran'],
+  murid: ['terkini', 'senarai', 'kalendar', 'kokurikulum', 'pantas', 'kenali', 'warga', 'carta', 'buku', 'hem', 'kurikulum', 'top', 'pentadbiran'],
+  pelawat: ['terkini', 'senarai', 'kenali', 'pantas', 'kalendar', 'warga', 'carta', 'buku', 'kokurikulum', 'hem', 'kurikulum', 'top', 'pentadbiran'],
 };
 function pakaiProfil(id) {
   const p = PROF.find(x => x.id === id) || PROF[0];
@@ -439,14 +461,14 @@ const navObs = new IntersectionObserver(es => es.forEach(en => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 
 /* ================= mula ================= */
-renderTop(); renderPantas(); renderUnits(); renderWarga(); renderCarta(); renderKenali(); renderKalendar(); renderPeribadi();
+renderTop(); renderPantas(); renderUnits(); renderWarga(); renderCarta(); renderBuku(); renderKenali(); renderKalendar(); renderPeribadi();
 $('#dots').innerHTML = HERO.map((h, k) => `<button type="button" aria-label="Sorotan ${k + 1}: ${esc(h.h)}"></button>`).join('');
 $('#dots').onclick = e => { const b = e.target.closest('button'); if (b) { hero([...$('#dots').children].indexOf(b)); heroAuto(); } };
 const HR = $('#utama');
 HR.addEventListener('mouseenter', () => hpause = true); HR.addEventListener('mouseleave', () => hpause = false);
 HR.addEventListener('focusin', () => hpause = true); HR.addEventListener('focusout', () => hpause = false);
 hero(0); heroAuto(); initArr();
-['utama', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'kalendar', 'senarai'].forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+['utama', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'kalendar', 'senarai'].forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
 pakaiProfil(store.get('sk-profil', 'guru'));
 
 const intro = $('#intro');

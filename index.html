@@ -180,6 +180,27 @@ dialog.lebar{width:min(1500px,calc(100% - 24px))}
 .tgs{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .tgs li{background:var(--bg3);border:1px solid #ffffff1f;border-radius:999px;padding:6px 12px;font-size:13.5px}
 
+/* buku pengurusan digital */
+.bkh{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:clamp(26px,4vw,48px) var(--g) 4px;padding:clamp(20px,3vw,36px);border-radius:14px;background:radial-gradient(120% 140% at 0 0,#2a1a1e 0,#16161c 55%,#121217 100%);border:1px solid #ffffff12}
+.bkh .kulit{display:block;border-radius:6px;overflow:hidden;box-shadow:0 18px 50px #000c,0 0 0 1px #ffffff18;transform:perspective(900px) rotateY(8deg);transition:transform .35s}
+.bkh .kulit:hover,.bkh .kulit:focus-visible{transform:perspective(900px) rotateY(0) scale(1.02)}
+.bkh .kulit img{width:100%;height:auto;aspect-ratio:595/842;background:#fff}
+.bkh h2{font-size:clamp(36px,5vw,62px);margin:8px 0 10px}
+.bkh p{color:#d4d4dc;max-width:64ch;margin:0 0 18px}
+.bkb{width:clamp(140px,13vw,180px);display:grid;text-decoration:none;border-radius:8px;overflow:hidden;background:var(--bg3);border:1px solid #ffffff14;transition:transform .25s,box-shadow .25s}
+.bkb:hover,.bkb:focus-visible{transform:scale(1.05);box-shadow:0 10px 30px #000a}
+.bkb .im{aspect-ratio:595/842;background:#fff;overflow:hidden}.bkb .im img{width:100%;height:100%;object-fit:cover}
+.bkb .tx{display:grid;gap:2px;padding:9px 11px 12px}
+.bkb .n{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
+.bkb b{font-size:13.5px;line-height:1.25}.bkb small{font-size:12px;color:var(--mut)}
+.bkr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
+.bkr a{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;text-decoration:none;background:var(--bg3);border-radius:8px;padding:8px;font-size:14px;font-weight:600}
+.bkr a:hover{background:#262630}
+.bkr img{width:48px;aspect-ratio:595/842;object-fit:cover;border-radius:3px;background:#fff}
+.bkr small{display:block;color:var(--gold);font-weight:800;font-size:11.5px}
+.bkr .lagi{grid-template-columns:1fr;color:var(--gold);justify-items:center}
+@media(max-width:700px){.bkh{grid-template-columns:1fr;justify-items:start}.bkh .kulit{width:min(200px,60%);transform:none}}
+
 /* ---------- kenali ---------- */
 .band{padding:clamp(40px,6vw,84px) var(--g)}
 .band>.in{max-width:1240px;margin:0 auto}
@@ -354,6 +375,7 @@ dialog[open]{animation:pop .25s ease}
     <a href="#kokurikulum">Kokurikulum</a>
     <a href="#warga">Warga</a>
     <a href="#carta">Carta</a>
+    <a href="#buku">Buku</a>
     <a href="#kalendar">Kalendar</a>
     <a href="#senarai" id="nav-sen">Senarai Saya</a>
   </nav>
@@ -384,6 +406,7 @@ dialog[open]{animation:pop .25s ease}
   <div id="units" style="display:contents"></div>
   <section class="sek" id="warga"></section>
   <section class="sek" id="carta" aria-labelledby="h-carta"></section>
+  <section class="sek" id="buku" aria-labelledby="h-buku"></section>
 
   <section class="band" id="kenali" aria-labelledby="kn-h">
     <div class="in">
@@ -477,8 +500,9 @@ dialog[open]{animation:pop .25s ease}
 
 <div id="toast" role="status"></div>
 
-<script src="data.js?v=10"></script>
-<script src="takwim.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="data.js?v=11"></script>
+<script src="buku.js?v=1"></script>
+<script src="takwim.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

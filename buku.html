@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buku Pengurusan SeKATA 2027 · SeKATA Sentral-Qu</title>
+<meta name="description" content="Buku Pengurusan SeKATA 2027 versi digital: SK Kem Kabota Tawau. Baca, cari dan rujuk setiap bab dalam talian.">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0e;--bg2:#141419;--bg3:#1d1d24;--ink:#f4f4f6;--mut:#a9a9b4;--red:#e3262f;--gold:#f7c843;
+  --disp:'Bebas Neue',Impact,'Arial Narrow',sans-serif;--hd:60px;--ft:62px;--side:320px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--gold);color:#111;padding:10px 16px;border-radius:6px;font-weight:700}
+.skip:focus{left:16px}
+.ib{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;flex:none}
+.ib:hover{background:#ffffff14}
+.ib svg{width:22px;height:22px}
+.ib[aria-pressed=true],.ib[aria-expanded=true]{background:#ffffff1f;color:var(--gold)}
+
+/* header */
+.bh{position:fixed;inset:0 0 auto;height:var(--hd);z-index:30;display:flex;align-items:center;gap:10px;padding:0 max(12px,2vw);background:linear-gradient(#0b0b0e,#0b0b0ef0);border-bottom:1px solid #ffffff12}
+.back{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none;padding:4px 8px 4px 2px;border-radius:8px}
+.back:hover{background:#ffffff10}
+.back svg{width:18px;height:18px;color:var(--mut)}
+.back img{height:34px;width:auto}
+.back b{font:400 24px/1 var(--disp);color:var(--red);letter-spacing:.03em}
+.tt{flex:1;display:grid;line-height:1.2;overflow:hidden}
+.tt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt span{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act{display:flex;gap:2px}
+
+/* kandungan */
+#isi{position:fixed;top:var(--hd);bottom:0;left:0;width:var(--side);z-index:25;background:var(--bg2);border-right:1px solid #ffffff12;overflow:auto;overscroll-behavior:contain;padding:12px 10px 40px;transition:transform .25s}
+body:not(.isi-on) #isi{transform:translateX(-102%);visibility:hidden}
+#isi h2{font:400 26px/1 var(--disp);letter-spacing:.03em;margin:6px 8px 12px}
+.bb{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 8px;border-radius:8px}
+.bb:hover{background:#ffffff0d}
+.bb .n{font:400 22px/1 var(--disp);color:var(--gold)}
+.bb b{font-size:14px;line-height:1.25}
+.bb small{color:var(--mut);font-size:12px;white-space:nowrap}
+.bab.on>.bb{background:#ffffff14}
+.hs{display:none;padding:2px 0 8px 10px}
+.bab.on .hs{display:grid;gap:2px}
+.hl{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;text-align:left;padding:5px 8px;border-radius:6px;font-size:13px;color:#d7d7de}
+.hl img{width:44px;aspect-ratio:595/842;object-fit:cover;border-radius:3px;background:#2a2a33}
+.hl:hover{background:#ffffff0d}
+.hl[aria-current=page]{background:#e3262f2e;color:#fff;box-shadow:inset 3px 0 var(--red)}
+.hl span small{display:block;color:var(--mut);font-size:11.5px}
+
+/* pembaca */
+#lihat{position:fixed;top:var(--hd);bottom:var(--ft);left:0;right:0;display:grid;place-items:center;transition:left .25s;overflow:hidden;touch-action:pan-y pinch-zoom}
+body.isi-on #lihat,body.isi-on #skrol,body.isi-on .bk{left:var(--side)}
+.hamp{display:flex;justify-content:center;align-items:center;width:100%;height:100%;padding:14px 64px;gap:0}
+.hamp figure{margin:0;position:relative;flex:0 1 auto;max-width:100%}
+.hamp.dua figure{max-width:50%}
+.hamp img{max-height:calc(100dvh - var(--hd) - var(--ft) - 28px);width:auto;height:auto;max-width:100%;background:#fff;box-shadow:0 10px 40px #000c;cursor:zoom-in;aspect-ratio:595/842}
+.hamp.dua figure:first-child img{border-radius:4px 0 0 4px}
+.hamp.dua figure:last-child img{border-radius:0 4px 4px 0}
+.hamp.dua figure:first-child::after{content:"";position:absolute;right:0;top:0;bottom:0;width:26px;background:linear-gradient(90deg,transparent,#0003);pointer-events:none}
+.hamp.dua figure:last-child::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;background:linear-gradient(270deg,transparent,#0003);pointer-events:none;z-index:1}
+.hamp.satu img{border-radius:4px}
+.hamp.kiri{animation:kiri .28s ease}.hamp.kanan{animation:kanan .28s ease}
+@keyframes kiri{from{opacity:.2;transform:translateX(30px)}}@keyframes kanan{from{opacity:.2;transform:translateX(-30px)}}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:92px;display:grid;place-items:center;border-radius:10px;background:#ffffff0d;z-index:2}
+.nav:hover{background:#ffffff1f}
+.nav svg{width:28px;height:28px}
+.nav.p{left:8px}.nav.n{right:8px}
+.nav:disabled{opacity:.25;cursor:default}
+
+#skrol{position:fixed;top:var(--hd);bottom:var(--ft);left:0;right:0;overflow:auto;padding:18px 12px 40px;transition:left .25s}
+#skrol figure{margin:0 auto 18px;max-width:900px;position:relative}
+#skrol img{width:100%;height:auto;aspect-ratio:595/842;background:#fff;border-radius:4px;box-shadow:0 8px 30px #000a}
+#skrol figcaption{font-size:12.5px;color:var(--mut);margin:6px 2px 0}
+
+/* kaki */
+.bk{position:fixed;left:0;right:0;bottom:0;height:var(--ft);z-index:20;display:flex;align-items:center;gap:12px;padding:0 max(12px,2vw) env(safe-area-inset-bottom,0);background:#0b0b0ef2;border-top:1px solid #ffffff12;transition:left .25s}
+.bk input[type=range]{flex:1;accent-color:var(--red);height:28px}
+.ms{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);flex:none}
+.ms input{width:58px;text-align:center;background:var(--bg3);border:1px solid #ffffff24;border-radius:6px;padding:6px 4px;color:#fff}
+
+/* panel cari & teks */
+.pn{position:fixed;top:var(--hd);right:0;bottom:0;width:min(440px,100%);z-index:28;background:var(--bg2);border-left:1px solid #ffffff14;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .25s,visibility .25s}
+.pn.on{transform:none;visibility:visible}
+.pn header{display:flex;align-items:center;gap:8px;padding:14px 14px 10px}
+.pn h2{font:400 26px/1 var(--disp);letter-spacing:.03em;margin:0;flex:1}
+.pn .bd{overflow:auto;padding:0 14px 30px;flex:1;overscroll-behavior:contain}
+.cq{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid #ffffff24;border-radius:8px;padding:0 12px;margin:0 14px 10px}
+.cq svg{width:18px;height:18px;color:var(--mut)}
+.cq input{flex:1;background:none;border:0;padding:11px 0;font-size:16px;outline:none}
+.cr{display:block;width:100%;text-align:left;padding:10px;border-radius:8px;border-bottom:1px solid #ffffff0d}
+.cr:hover{background:#ffffff0d}
+.cr b{font-size:13.5px}.cr b small{color:var(--gold);font-weight:700;margin-right:6px}
+.cr p{margin:3px 0 0;font-size:13px;color:#c9c9d2;line-height:1.45}
+mark{background:#f7c84355;color:#fff;border-radius:2px;padding:0 1px}
+.nota{color:var(--mut);font-size:13.5px}
+#tx-isi{white-space:pre-wrap;font-size:14px;line-height:1.65;color:#ddd}
+.chip{display:inline-flex;gap:6px;flex-wrap:wrap;margin:0 14px 8px}
+.chip button{background:var(--bg3);border:1px solid #ffffff1f;border-radius:999px;padding:5px 11px;font-size:12.5px}
+
+/* zum */
+#zum{border:0;padding:0;background:#000;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0}
+#zum::backdrop{background:#000}
+#zum .zb{position:fixed;top:10px;right:14px;z-index:2;display:flex;gap:6px}
+#zum .zb .ib{background:#1d1d24e6}
+#zum .zs{width:100%;height:100%;overflow:auto;display:grid;place-items:start center}
+#zum img{width:min(1240px,200vw);max-width:none;background:#fff}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--ft) + 14px);transform:translate(-50%,20px);opacity:0;background:#f4f4f6;color:#111;font-weight:700;padding:10px 16px;border-radius:8px;z-index:60;transition:.25s;pointer-events:none;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  :root{--side:min(86vw,340px)}
+  body.isi-on #lihat,body.isi-on #skrol,body.isi-on .bk{left:0}
+  #isi{box-shadow:20px 0 60px #000c}
+  .hamp{padding:10px 8px}
+  .nav{display:none}
+  .back b{display:none}
+}
+@media(max-width:560px){.tt b{font-size:13.5px}.ms span.lbl{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lihat">Langkau ke halaman buku</a>
+<header class="bh">
+  <a class="back" href="./" aria-label="Kembali ke SeKATA Sentral-Qu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    <img src="assets/logo.png" alt=""><b>SEKATA</b></a>
+  <div class="tt"><b>Buku Pengurusan SeKATA 2027</b><span id="t-bab" aria-live="polite"></span></div>
+  <div class="act">
+    <button type="button" class="ib" id="b-isi" aria-expanded="false" aria-controls="isi" aria-label="Kandungan buku">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <button type="button" class="ib" id="b-cari" aria-label="Cari dalam buku (kekunci /)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button type="button" class="ib" id="b-mod" aria-pressed="false" aria-label="Mod skrol berterusan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="8" rx="1.5"/><rect x="6" y="13.5" width="12" height="8" rx="1.5"/></svg></button>
+    <button type="button" class="ib" id="b-teks" aria-label="Paparkan teks halaman">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5h14M12 5v14M9 19h6"/></svg></button>
+  </div>
+</header>
+
+<nav id="isi" aria-label="Kandungan buku"></nav>
+
+<main id="lihat" tabindex="-1" aria-label="Halaman buku">
+  <button type="button" class="nav p" id="n-p" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+  <div class="hamp" id="hamp"></div>
+  <button type="button" class="nav n" id="n-n" aria-label="Halaman seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+</main>
+<div id="skrol" hidden></div>
+
+<div class="bk">
+  <button type="button" class="ib" id="k-p" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+  <input type="range" id="slider" min="1" max="133" value="1" aria-label="Pergi ke halaman">
+  <label class="ms"><span class="lbl">m/s</span><input id="ms" type="number" inputmode="numeric" min="1" max="133" value="1" aria-label="Nombor halaman"><span id="ms-j">/ 133</span></label>
+  <button type="button" class="ib" id="k-n" aria-label="Halaman seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+
+<section class="pn" id="p-cari" aria-labelledby="pc-h">
+  <header><h2 id="pc-h">Cari dalam buku</h2><button type="button" class="ib" data-tutup aria-label="Tutup carian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <label class="cq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Contoh: disiplin, RMT, Sarina" autocomplete="off" aria-label="Kata kunci"></label>
+  <div class="chip" id="chip"></div>
+  <div class="bd" id="hasil" aria-live="polite"></div>
+</section>
+<section class="pn" id="p-teks" aria-labelledby="pt-h">
+  <header><h2 id="pt-h">Teks halaman</h2><button type="button" class="ib" data-tutup aria-label="Tutup teks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="bd"><p class="nota" id="tx-h"></p><div id="tx-isi"></div></div>
+</section>
+
+<dialog id="zum" aria-label="Zum halaman">
+  <div class="zb"><button type="button" class="ib" id="z-x" aria-label="Tutup zum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="zs" id="zs"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="buku.js?v=1"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const J = BUKU.hal.length, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const src = n => `assets/buku/${String(n).padStart(3, '0')}.webp`, kecil = n => `assets/buku/t/${String(n).padStart(3, '0')}.webp`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const babOf = n => BUKU.bab.find(b => n >= b[2] && n <= b[3]) || BUKU.bab[0];
+const tajuk = n => BUKU.hal[n - 1][0];
+const lebar = () => matchMedia('(min-width: 1000px) and (min-aspect-ratio: 5/4)').matches;
+let cur = 1, skrol = store.get('sk-buku-skrol', false);
+$('#slider').max = $('#ms').max = J; $('#ms-j').textContent = '/ ' + J;
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+
+/* kandungan */
+$('#isi').innerHTML = '<h2>Kandungan</h2>' + BUKU.bab.map(([no, t, a, b], k) => `<div class="bab" data-bab="${k}">
+  <button type="button" class="bb" data-ke="${a}"><span class="n">${no || '•'}</span><b>${esc(t)}</b><small>m/s ${a}${b > a ? '–' + b : ''}</small></button>
+  <div class="hs">${Array.from({ length: b - a + 1 }, (_, i) => a + i).map(n => `<button type="button" class="hl" data-ke="${n}"><img src="${kecil(n)}" alt="" loading="lazy" width="44" height="62"><span>${esc(tajuk(n))}<small>m/s ${n}</small></span></button>`).join('')}</div></div>`).join('');
+
+/* paparan */
+function pasangan(n) {
+  if (!lebar()) return [n];
+  if (n === 1) return [1];
+  const k = n % 2 === 0 ? n : n - 1;
+  return k + 1 <= J ? [k, k + 1] : [k];
+}
+function lukis(arah) {
+  const ps = pasangan(cur), h = $('#hamp');
+  h.className = 'hamp ' + (ps.length > 1 ? 'dua' : 'satu') + (arah && !RM ? ' ' + arah : '');
+  h.innerHTML = ps.map(n => `<figure><img src="${src(n)}" alt="Halaman ${n}: ${esc(tajuk(n))}" data-zum="${n}" width="1240" height="1754"></figure>`).join('');
+  [ps[0] - 1, ps[ps.length - 1] + 1, ps[ps.length - 1] + 2].forEach(n => { if (n >= 1 && n <= J) new Image().src = src(n); });
+  $('#n-p').disabled = $('#k-p').disabled = ps[0] <= 1;
+  $('#n-n').disabled = $('#k-n').disabled = ps[ps.length - 1] >= J;
+}
+function kemas() {
+  const b = babOf(cur);
+  $('#t-bab').textContent = `${b[0] ? 'Bab ' + b[0] + ' · ' : ''}${b[1]} · m/s ${cur}`;
+  $('#slider').value = $('#ms').value = cur;
+  document.querySelectorAll('.bab').forEach(el => el.classList.toggle('on', +el.dataset.bab === BUKU.bab.indexOf(b)));
+  document.querySelectorAll('.hl').forEach(el => +el.dataset.ke === cur ? el.setAttribute('aria-current', 'page') : el.removeAttribute('aria-current'));
+  history.replaceState(null, '', '#m=' + cur);
+  store.set('sk-buku-ms', cur);
+  if ($('#p-teks').classList.contains('on')) isiTeks();
+}
+function ke(n, arah) {
+  n = Math.max(1, Math.min(J, n | 0 || 1));
+  const lama = cur; cur = n;
+  if (skrol) { const f = document.getElementById('h' + n); f && f.scrollIntoView({ block: 'start' }); }
+  else lukis(arah || (n > lama ? 'kiri' : n < lama ? 'kanan' : ''));
+  kemas();
+}
+const langkah = d => {
+  if (skrol) return ke(cur + d);
+  const ps = pasangan(cur);
+  ke(d > 0 ? ps[ps.length - 1] + 1 : (lebar() && ps[0] > 2 ? ps[0] - 2 : ps[0] - 1));
+};
+
+/* mod skrol */
+let obs;
+function modSkrol(on) {
+  skrol = on; store.set('sk-buku-skrol', on);
+  $('#b-mod').setAttribute('aria-pressed', on);
+  $('#b-mod').setAttribute('aria-label', on ? 'Mod buku (selak halaman)' : 'Mod skrol berterusan');
+  $('#skrol').hidden = !on; $('#lihat').hidden = on;
+  if (on) {
+    if (!$('#skrol').childElementCount) {
+      $('#skrol').innerHTML = BUKU.hal.map((h, i) => `<figure id="h${i + 1}" data-n="${i + 1}"><img src="${src(i + 1)}" alt="Halaman ${i + 1}: ${esc(h[0])}" loading="lazy" width="1240" height="1754" data-zum="${i + 1}"><figcaption>m/s ${i + 1} · ${esc(h[0])}</figcaption></figure>`).join('');
+      obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cur = +e.target.dataset.n; kemas(); } }), { root: $('#skrol'), rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('#skrol figure').forEach(f => obs.observe(f));
+    }
+    document.getElementById('h' + cur).scrollIntoView({ block: 'start' });
+  } else lukis('');
+}
+
+/* panel */
+function panel(id, on) {
+  ['#p-cari', '#p-teks'].forEach(p => $(p).classList.toggle('on', p === id && on));
+  if (id === '#p-cari' && on) setTimeout(() => $('#q').focus(), 60);
+  if (id === '#p-teks' && on) isiTeks();
+}
+function isiTeks() {
+  $('#tx-h').textContent = `m/s ${cur} · ${tajuk(cur)}`;
+  $('#tx-isi').textContent = BUKU.hal[cur - 1][1] || 'Halaman ini tiada teks (imej sahaja).';
+}
+const IDX = BUKU.hal.map(h => norm(h[0] + ' ' + h[1]));
+function cari() {
+  const raw = $('#q').value.trim(), q = norm(raw);
+  if (q.length < 2) { $('#hasil').innerHTML = '<p class="nota">Taip sekurang-kurangnya dua huruf. Carian merangkumi semua 133 halaman: nama guru, jawatankuasa, tugas dan ketetapan.</p>'; return; }
+  const w = q.split(/\s+/).filter(Boolean), out = [];
+  IDX.forEach((t, i) => { if (w.every(x => t.includes(x))) out.push(i); });
+  const ser = new RegExp('(' + w.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  $('#hasil').innerHTML = out.length ? `<p class="nota">${out.length} halaman ditemui</p>` + out.slice(0, 80).map(i => {
+    const teks = BUKU.hal[i][1], tn = norm(teks), p = Math.max(0, tn.indexOf(w[0]) - 70);
+    const sn = (p ? '…' : '') + teks.slice(p, p + 190) + '…';
+    return `<button type="button" class="cr" data-ke="${i + 1}"><b><small>m/s ${i + 1}</small>${esc(BUKU.hal[i][0])}</b><p>${esc(sn).replace(ser, '<mark>$1</mark>')}</p></button>`;
+  }).join('') : `<p class="nota">Tiada padanan untuk “${esc(raw)}”.</p>`;
+}
+$('#chip').innerHTML = ['Disiplin', 'Panitia', 'Guru kelas', 'Pentaksiran', 'RMT', 'Kokurikulum', 'PIBG'].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('');
+$('#chip').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { $('#q').value = b.dataset.k; cari(); } };
+$('#q').addEventListener('input', cari);
+
+/* zum */
+function zum(n) { $('#zs').innerHTML = `<img src="${src(n)}" alt="Halaman ${n}: ${esc(tajuk(n))}">`; $('#zum').showModal(); $('#zs').scrollTo(0, 0); }
+$('#z-x').onclick = () => $('#zum').close();
+$('#zs').onclick = e => { if (e.target === $('#zs')) $('#zum').close(); };
+
+/* kawalan */
+function isi(on, simpan) {
+  document.body.classList.toggle('isi-on', on); $('#b-isi').setAttribute('aria-expanded', on);
+  if (simpan) store.set('sk-buku-isi', on);
+  if (on) document.querySelector('.hl[aria-current]')?.scrollIntoView({ block: 'center' });
+  if (!skrol) lukis('');
+}
+$('#b-isi').onclick = () => isi(!document.body.classList.contains('isi-on'), lebar());
+$('#b-cari').onclick = () => panel('#p-cari', !$('#p-cari').classList.contains('on'));
+$('#b-teks').onclick = () => panel('#p-teks', !$('#p-teks').classList.contains('on'));
+$('#b-mod').onclick = () => modSkrol(!skrol);
+$('#n-p').onclick = $('#k-p').onclick = () => langkah(-1);
+$('#n-n').onclick = $('#k-n').onclick = () => langkah(1);
+$('#slider').oninput = e => { $('#ms').value = e.target.value; };
+$('#slider').onchange = e => ke(+e.target.value);
+$('#ms').onchange = e => ke(+e.target.value);
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-ke]');
+  if (k) { ke(+k.dataset.ke, ''); if (!lebar() && k.closest('#isi')) isi(false); if (k.closest('#p-cari') && !lebar()) panel('#p-cari', false); return; }
+  if (e.target.closest('[data-tutup]')) return panel('', false);
+  const z = e.target.closest('[data-zum]'); if (z) zum(+z.dataset.zum);
+});
+document.addEventListener('keydown', e => {
+  if ($('#zum').open) return;
+  const taip = /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
+  if (e.key === '/' && !taip) { e.preventDefault(); panel('#p-cari', true); }
+  if (e.key === 'Escape') { panel('', false); if (!lebar()) isi(false); }
+  if (taip || skrol) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); langkah(1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); langkah(-1); }
+  if (e.key === 'Home') ke(1); if (e.key === 'End') ke(J);
+});
+let tx = null;
+$('#lihat').addEventListener('touchstart', e => { tx = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+$('#lihat').addEventListener('touchend', e => {
+  if (!tx) return; const dx = e.changedTouches[0].clientX - tx[0], dy = e.changedTouches[0].clientY - tx[1];
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) langkah(dx < 0 ? 1 : -1); tx = null;
+});
+addEventListener('resize', () => { if (!skrol) lukis(''); });
+addEventListener('hashchange', () => { const m = /m=(\d+)/.exec(location.hash); if (m && +m[1] !== cur) ke(+m[1], ''); });
+
+/* mula */
+const m = /m=(\d+)/.exec(location.hash), simpan = store.get('sk-buku-ms', 1);
+cur = m ? Math.max(1, Math.min(J, +m[1])) : 1;
+isi(lebar() && store.get('sk-buku-isi', true));
+if (skrol) modSkrol(true); else lukis('');
+kemas();
+cari();
+if (!m && simpan > 1) toast(`Anda berhenti di m/s ${simpan}. Tekan di sini untuk sambung.`), $('#toast').style.pointerEvents = 'auto', $('#toast').onclick = () => ke(simpan);
+}
+</script>
+</body>
+</html>
