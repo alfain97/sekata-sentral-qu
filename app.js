@@ -260,7 +260,7 @@ function renderKalendar() {
 
 /* ================= hero karusel ================= */
 const HERO = [
-  { tag: 'SIRI SEKATA · EDISI 2027', h: 'SeKATA Sentral-Qu', bg: 'url(assets/warga.jpg)',
+  { tag: 'SIRI SEKATA · EDISI 2027', h: 'SeKATA Sentral-Qu', bg: 'url(assets/warga2027.jpg)',
     meta: ['Portal sehenti', '2027', 'C.E.K.A.P', `${STAT.guru} guru · ${STAT.akp} AKP`],
     p: 'Sekolah Kebangsaan Kem Kabota melangkah gagah berteraskan moto SeKATA C.E.K.A.P: Pandang ke Hadapan, Cipta Kejayaan — membina generasi berilmu, berdisiplin dan berakhlak mulia.',
     b1: ['Teroka', '#top'], b2: ['Kenali SeKATA', '#kenali'] },
