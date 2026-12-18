@@ -258,6 +258,151 @@ function renderKalendar() {
   renderUp(); renderBulan();
 }
 
+/* ================= guru bertugas ================= */
+const ADA_BT = typeof BERTUGAS !== 'undefined';
+const BTI = {
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M16.5 3.5v3M15 5h3" stroke-linecap="round"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>',
+  food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>',
+  clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 12.5l2.3 2.3 4.7-4.7"/></svg>',
+  cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 2.8v3M12 2.8v3"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  palm: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="14" r="7" fill="#f7c843" stroke="none"/><path d="M28 58c0-14 2-26 6-36"/><path d="M34 22c-6-6-16-6-22 0 7-1 13 0 18 4M34 22c2-8 10-12 18-10-6 2-10 6-12 11M34 22c8-2 16 2 18 10-5-4-11-5-16-4M34 22c-4 4-6 11-4 18 2-6 4-10 8-14"/><path d="M6 58h52"/></svg>',
+};
+const BT_PAGI = ['#e3262f', '#f7c843', '#3b82f6', '#14b8a6', '#ec4899', '#f97316'];
+const BT_PETANG = ['#a78bfa', '#4ade80', '#fb7185', '#38bdf8'];
+const BT_PEM = { 'GB': [1, 'Guru Besar'], 'PK 1': [2, 'PK Pentadbiran & Kurikulum'], 'PK HEM': [3, 'PK Hal Ehwal Murid'], 'PK KOKO': [4, 'PK Kokurikulum'], 'PK PETANG': [5, 'PK Petang'] };
+const BT_IKON = [BTI.star, BTI.food, BTI.clip, BTI.cup];
+/* tajuk ringkas setiap tugas; n = bilangan ahli kumpulan */
+const btPeranan = (ses, k, n) => ses === 'pagi'
+  ? ['Ketua mingguan', 'RMT & kesejahteraan', 'Kehadiran & disiplin'][k]
+  : ['Ketua mingguan', n === 3 ? 'RMT & kantin' : 'Laporan RMT', 'Kehadiran & kebersihan', 'Laporan kantin'][k];
+const btHurai = (ses, k, n) => {
+  if (ses === 'petang' && k === 1) return n === 3 ? 'Laporan RMT · Laporan kantin' : 'Laporan RMT';
+  if (ses === 'petang' && k === 3) return 'Laporan kantin';
+  return (BERTUGAS.tugas[ses][k] || '').replace(/\s*\(.*?\)\s*/g, ' ').trim().split(/\s*\/\s*/).join(' · ');
+};
+const BTW = ADA_BT ? BERTUGAS.minggu.map(r => r[0]
+  ? { no: r[0], a: tarikh(r[1]), b: tarikh(r[2]), pagi: { k: r[3][0], g: r[3][1], p: r[3][2], ahli: r[3][3] }, petang: { k: r[4][0], g: r[4][1], p: r[4][2], ahli: r[4][3] }, bm: r[5], nilai: r[6] }
+  : { no: 0, a: r[1] ? tarikh(r[1]) : null, b: r[2] ? tarikh(r[2]) : null, cuti: r[3] }).filter(w => w.a) : [];
+const BT_AKHIR = ADA_BT ? (BERTUGAS.minggu.find(r => !r[0] && !r[1]) || [])[3] : '';
+const btOrang = x => typeof x === 'number' ? staf(x) : { nama: x, foto: '' };
+const btAv = (o, cls = '') => o.foto ? `<img src="${o.foto}" alt="" loading="lazy" width="62" height="62"${cls}>` : `<span class="av"${cls}>${esc(o.nama[0])}</span>`;
+const fmtP = d => `${d.getDate()} ${BULAN_P[d.getMonth()]}`;
+const julat = w => `${HARI[1]} ${fmtP(w.a)} – ${HARI[5]} ${fmtP(w.b)} ${w.b.getFullYear()}`;
+function btKini() {
+  const t = hariIni();
+  const i = BTW.findIndex(w => w.b >= t);
+  return i < 0 ? BTW.length : i;   // BTW.length = tahun persekolahan sudah tamat
+}
+const btIni = btKini();
+let btSel = Math.min(btIni, BTW.length - 1);
+let btSaya = store.get('sk-bertugas', '');
+
+function btSesi(w, ses) {
+  const s = w[ses], n = s.ahli.length, warna = (ses === 'pagi' ? BT_PAGI : BT_PETANG)[(s.k - 1) % 6];
+  const [pn, pj] = BT_PEM[s.p] || [0, s.p], po = pn ? staf(pn) : null;
+  const ahli = s.ahli.map((x, k) => {
+    const o = btOrang(x), r = btPeranan(ses, k, n);
+    return `<li class="r${k + 1}${k === 0 ? ' k1' : ''}"><button type="button"${typeof x === 'number' ? ` data-staf="${x}"` : ''} aria-label="${esc(r)}: ${esc(o.nama)}">
+      ${btAv(o)}<span><span class="rl">${BT_IKON[k]}${esc(r)}</span><b>${esc(o.nama)}</b><small>${esc(btHurai(ses, k, n))}</small></span></button></li>`;
+  }).join('');
+  return `<article class="bsc" style="--kc:${warna}" aria-label="Sesi ${ses}, kumpulan ${s.k}">
+    <div class="bhd"><span class="ico">${ses === 'pagi' ? BTI.sun : BTI.moon}</span><span><small>SESI ${ses.toUpperCase()}</small><b>Kumpulan ${s.k}</b></span><em>Giliran ke-${s.g}</em></div>
+    <ol class="bahli">${ahli}</ol>
+    <div class="bft">${po ? `<button type="button" class="bpm" data-staf="${pn}"><img src="${po.foto}" alt="" loading="lazy"><span>Pemantau<b>${esc(pj)} · ${esc(po.nama)}</b></span></button>` : `<span>Pemantau: ${esc(s.p)}</span>`}
+      ${ses === 'petang' ? `<span class="wk">${BTI.clock}Isn–Kha 12.00–5.20 · Jum 12.30–5.20 ptg</span>` : ''}</div>
+  </article>`;
+}
+function btSeterusnya(i) { for (let j = i + 1; j < BTW.length; j++) if (BTW[j].no) return j; return -1; }
+function renderBtMinggu() {
+  const w = BTW[btSel], t = hariIni();
+  let st, kls = '';
+  if (btIni >= BTW.length) st = 'Tahun persekolahan 2027 telah tamat';
+  else if (btSel === btIni) {
+    const h = beza(t, w.a);
+    st = h > 0 ? (h === 1 ? 'Minggu depan · bermula esok' : `Akan datang · bermula ${h} hari lagi`) : 'Minggu ini';
+    kls = ' ini';
+  } else st = btSel < btIni ? 'Minggu lepas' : `${Math.round(beza(t, w.a) / 7)} minggu lagi`;
+  $('#bt-w').innerHTML = `<button type="button" class="ib" id="bt-p" aria-label="Minggu sebelum"${btSel === 0 ? ' disabled' : ''}>${I.l}</button>
+    <div class="bwt"><span class="bst${kls}">${esc(st)}</span><b>${w.no ? `Minggu ${w.no}` : 'Cuti sekolah'}</b><span>${esc(julat(w))}</span></div>
+    <button type="button" class="ib" id="bt-n" aria-label="Minggu berikut"${btSel === BTW.length - 1 ? ' disabled' : ''}>${I.r}</button>
+    ${btSel !== Math.min(btIni, BTW.length - 1) ? '<button type="button" class="bini" id="bt-i">Kembali ke minggu ini</button>' : ''}
+    ${w.no ? `<div class="bchip"><span class="nl"><small>Nilai bulan ini</small><b>${esc(w.nilai)}</b></span>
+      <span><small>MBMMBI</small>${w.bm === 'BM' ? 'Bahasa Melayu' : 'Bahasa Inggeris'}</span><span><small>PPDa</small>5 minit anti dadah</span></div>` : ''}`;
+  if (w.no) $('#bt-s').innerHTML = btSesi(w, 'pagi') + btSesi(w, 'petang');
+  else {
+    const j = btSeterusnya(btSel), n = BTW[j];
+    $('#bt-s').innerHTML = `<div class="bcuti">${BTI.palm}<div><b>${esc(w.cuti.replace(/\s*\(.*$/, ''))}</b>
+      <p>${esc((w.cuti.match(/\((.*)\)/) || [, ''])[1])} · Tiada giliran bertugas minggu ini.</p>
+      ${n ? `<p>Giliran seterusnya: <b style="font:inherit;display:inline;color:#fff;font-weight:800">Minggu ${n.no}</b> (${fmtP(n.a)}) · Kumpulan ${n.pagi.k} pagi, Kumpulan ${n.petang.k} petang.</p>
+      <button type="button" data-btw="${j}">Lihat minggu ${n.no}</button>` : ''}</div></div>`;
+  }
+  $('#bt-p').onclick = () => btPilih(btSel - 1);
+  $('#bt-n').onclick = () => btPilih(btSel + 1);
+  if ($('#bt-i')) $('#bt-i').onclick = () => btPilih(Math.min(btIni, BTW.length - 1));
+  $('#bt-yr').querySelectorAll('.by').forEach((b, k) => b.setAttribute('aria-pressed', k === btSel));
+}
+function btPilih(i, skrol) {
+  if (i < 0 || i >= BTW.length) return;
+  btSel = i; renderBtMinggu();
+  if (skrol) $('#bt-w').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+}
+/* semua giliran seorang guru: [{i, ses, k(peranan)}] */
+function btGiliran(id) {
+  const out = [];
+  BTW.forEach((w, i) => { if (w.no) ['pagi', 'petang'].forEach(ses => { const k = w[ses].ahli.findIndex(x => String(x) === id); if (k >= 0) out.push({ i, ses, k, n: w[ses].ahli.length }); }); });
+  return out;
+}
+function renderBtSaya() {
+  const gr = btSaya ? btGiliran(btSaya) : [];
+  const set = new Set(gr.map(g => g.i));
+  $('#bt-yr').querySelectorAll('.by').forEach((b, k) => {
+    b.classList.toggle('saya', set.has(k));
+    const s = b.querySelector('.sy'); if (s) s.remove();
+    if (set.has(k)) b.insertAdjacentHTML('beforeend', `<span class="sy">${BTI.star}</span>`);
+  });
+  if (!gr.length) { $('#bt-gr').innerHTML = ''; return; }
+  const o = btOrang(isNaN(btSaya) ? btSaya : +btSaya), g0 = gr[0], w0 = BTW[g0.i];
+  const nx = gr.find(g => g.i >= btIni);
+  const ketua = gr.filter(g => g.k === 0).length;
+  $('#bt-gr').innerHTML = `<div class="bgr">${btAv(o)}<div><h4>${esc(o.nama)}</h4>
+    <p>Sesi ${g0.ses} · Kumpulan ${w0[g0.ses].k} · ${gr.length} kali bertugas pada 2027 (${ketua} kali sebagai ketua mingguan)</p>
+    ${nx ? `<span class="nx">Giliran seterusnya: <b>Minggu ${BTW[nx.i].no}</b> ${esc(fmtP(BTW[nx.i].a))} – ${esc(fmtP(BTW[nx.i].b))} · ${esc(btPeranan(nx.ses, nx.k, nx.n))}${nx.i === btIni ? ' · <b>minggu ini</b>' : ` · ${beza(hariIni(), BTW[nx.i].a)} hari lagi`}</span>` : '<span class="nx">Semua giliran 2027 telah selesai. Terima kasih!</span>'}</div>
+    <div class="bgl">${gr.map(g => `<button type="button" class="r${g.k + 1}${g.i < btIni ? ' lalu' : ''}" data-btw="${g.i}" data-skrol><b>M${BTW[g.i].no}</b>${esc(fmtP(BTW[g.i].a))}<span>${esc(btPeranan(g.ses, g.k, g.n))}</span></button>`).join('')}</div></div>`;
+}
+function renderBertugas() {
+  if (!ADA_BT || !BTW.length) { $('#bertugas').hidden = true; return; }
+  $('#bt-sheet').href = BERTUGAS_SHEET;
+  $('#bt-lead').textContent += ` Data dikemas kini ${BERTUGAS_KEMASKINI}.`;
+  $('#bt-yr').innerHTML = BTW.map((w, i) => w.no
+    ? `<button type="button" class="by${i < btIni ? ' lalu' : ''}${i === btIni ? ' ini' : ''}" data-btw="${i}" aria-label="Minggu ${w.no}, ${fmtP(w.a)}: kumpulan ${w.pagi.k} pagi, kumpulan ${w.petang.k} petang">
+        <b>M${w.no}</b><span>${fmt(w.a)}</span><i style="--c:${BT_PAGI[w.pagi.k - 1]}">Pg ${w.pagi.k}</i><i style="--c:${BT_PETANG[w.petang.k - 1]}">Pt ${w.petang.k}</i></button>`
+    : `<button type="button" class="by cuti${i < btIni ? ' lalu' : ''}${i === btIni ? ' ini' : ''}" data-btw="${i}" aria-label="Cuti sekolah, ${fmtP(w.a)}"><b>Cuti</b><span>${fmt(w.a)}</span><i>Tiada</i></button>`).join('')
+    + (BT_AKHIR ? `<div class="by cuti" style="grid-column:span 2;cursor:default"><b>Cuti akhir</b><span>${esc((BT_AKHIR.match(/\((.*)\)/) || [, ''])[1])}</span></div>` : '');
+  $('#bt-leg').innerHTML = BT_PAGI.map((c, k) => `<span style="--c:${c}">Pg ${k + 1}</span>`).join('') + BT_PETANG.map((c, k) => `<span style="--c:${c}">Pt ${k + 1}</span>`).join('')
+    + '<span style="--c:#0ea5b7">Cuti</span><span style="--c:transparent">Pg = sesi pagi · Pt = sesi petang · nombor = kumpulan</span>';
+  // senarai nama: ikut kumpulan, sesi pagi dulu
+  const kump = { pagi: {}, petang: {} };
+  BTW.forEach(w => { if (w.no) ['pagi', 'petang'].forEach(s => { kump[s][w[s].k] ??= w[s].ahli; }); });
+  $('#bt-g').innerHTML = '<option value="">Pilih nama guru…</option>' + ['pagi', 'petang'].map(s => `<optgroup label="Sesi ${s}">${Object.keys(kump[s]).sort((a, b) => a - b).flatMap(k =>
+    [...kump[s][k]].sort((a, b) => btOrang(a).nama.localeCompare(btOrang(b).nama)).map(x => `<option value="${esc(x)}">${esc(btOrang(x).nama)} · K${k}</option>`)).join('')}</optgroup>`).join('');
+  if (btSaya && !btGiliran(btSaya).length) btSaya = '';
+  $('#bt-g').value = btSaya;
+  $('#bt-g').onchange = e => { btSaya = e.target.value; store.set('sk-bertugas', btSaya); renderBtSaya(); };
+  const kl = e => { const b = e.target.closest('[data-btw]'); if (b) btPilih(+b.dataset.btw, b.hasAttribute('data-skrol') || b.closest('#bt-yr')); };
+  $('#bt-yr').onclick = kl; $('#bt-gr').onclick = kl; $('#bt-s').onclick = kl;
+  const tg = BERTUGAS.tugas, nota = BERTUGAS.nota;
+  $('#bt-nota').innerHTML = `<div><h4>Tugas setiap ahli</h4><ul>
+      <li><b>Ketua mingguan (Tugas 1):</b> ${esc(tg.pagi[0].split(/\s*\/\s*/).join(', '))}. Menyelaras kumpulan.</li>
+      <li><b>Pagi Tugas 2:</b> ${esc(tg.pagi[1].split(/\s*\/\s*/).join(', '))}</li><li><b>Pagi Tugas 3:</b> ${esc(tg.pagi[2].split(/\s*\/\s*/).join(', '))}</li>
+      <li><b>Petang Tugas 2:</b> ${esc(tg.petang[1])}</li><li><b>Petang Tugas 3:</b> ${esc(tg.petang[2].split(/\s*\/\s*/).join(', '))}</li>
+      <li><b>Petang Tugas 4:</b> ${esc(tg.petang[3] || '')}</li></ul></div>
+    <div><h4>Peraturan</h4><ul>${nota.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+  renderBtMinggu(); renderBtSaya();
+}
+
 /* ================= hero karusel ================= */
 const HERO = [
   { tag: 'SIRI SEKATA · EDISI 2027', h: 'SeKATA Sentral-Qu', bg: 'url(assets/warga2027.jpg)',
@@ -377,10 +522,10 @@ const PROF = [
   { id: 'pelawat', av: 'P', nama: 'Pelawat', d: 'Kenali SeKATA', w: '#0ea5b7' },
 ];
 const SUSUN = {
-  guru: ['terkini', 'senarai', 'top', 'pantas', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'kenali', 'kalendar'],
-  ibubapa: ['terkini', 'senarai', 'kalendar', 'pantas', 'hem', 'kenali', 'buku', 'warga', 'carta', 'kokurikulum', 'kurikulum', 'top', 'pentadbiran'],
-  murid: ['terkini', 'senarai', 'kalendar', 'kokurikulum', 'pantas', 'kenali', 'warga', 'carta', 'buku', 'hem', 'kurikulum', 'top', 'pentadbiran'],
-  pelawat: ['terkini', 'senarai', 'kenali', 'pantas', 'kalendar', 'warga', 'carta', 'buku', 'kokurikulum', 'hem', 'kurikulum', 'top', 'pentadbiran'],
+  guru: ['terkini', 'senarai', 'top', 'pantas', 'bertugas', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'kenali', 'kalendar'],
+  ibubapa: ['terkini', 'senarai', 'kalendar', 'pantas', 'hem', 'kenali', 'buku', 'warga', 'bertugas', 'carta', 'kokurikulum', 'kurikulum', 'top', 'pentadbiran'],
+  murid: ['terkini', 'senarai', 'kalendar', 'kokurikulum', 'pantas', 'kenali', 'warga', 'bertugas', 'carta', 'buku', 'hem', 'kurikulum', 'top', 'pentadbiran'],
+  pelawat: ['terkini', 'senarai', 'kenali', 'pantas', 'kalendar', 'warga', 'carta', 'buku', 'kokurikulum', 'hem', 'kurikulum', 'bertugas', 'top', 'pentadbiran'],
 };
 function pakaiProfil(id) {
   const p = PROF.find(x => x.id === id) || PROF[0];
@@ -461,14 +606,14 @@ const navObs = new IntersectionObserver(es => es.forEach(en => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 
 /* ================= mula ================= */
-renderTop(); renderPantas(); renderUnits(); renderWarga(); renderCarta(); renderBuku(); renderKenali(); renderKalendar(); renderPeribadi();
+renderTop(); renderPantas(); renderUnits(); renderWarga(); renderCarta(); renderBuku(); renderKenali(); renderBertugas(); renderKalendar(); renderPeribadi();
 $('#dots').innerHTML = HERO.map((h, k) => `<button type="button" aria-label="Sorotan ${k + 1}: ${esc(h.h)}"></button>`).join('');
 $('#dots').onclick = e => { const b = e.target.closest('button'); if (b) { hero([...$('#dots').children].indexOf(b)); heroAuto(); } };
 const HR = $('#utama');
 HR.addEventListener('mouseenter', () => hpause = true); HR.addEventListener('mouseleave', () => hpause = false);
 HR.addEventListener('focusin', () => hpause = true); HR.addEventListener('focusout', () => hpause = false);
 hero(0); heroAuto(); initArr();
-['utama', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'kalendar', 'senarai'].forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+['utama', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'bertugas', 'kalendar', 'senarai'].forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
 pakaiProfil(store.get('sk-profil', 'guru'));
 
 const intro = $('#intro');
