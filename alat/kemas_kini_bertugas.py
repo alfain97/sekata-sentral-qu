@@ -18,7 +18,7 @@ import sys
 import openpyxl
 
 LAMAN = pathlib.Path(__file__).resolve().parent.parent
-SHEET = 'https://docs.google.com/spreadsheets/d/17nv8E-F95hAe1MQ70NJMnW-X_MAI7tRI3oqUiGuIdJ4/edit?usp=sharing'
+SHEET = 'https://docs.google.com/spreadsheets/d/1wxdHb268XF14X5n76l-cm2sWiRw9Su-8O4_ndScdXYo/edit?usp=sharing'
 TAHUN = 2027
 BLN = {'jan': 1, 'feb': 2, 'mar': 3, 'mac': 3, 'apr': 4, 'may': 5, 'mei': 5, 'jun': 6, 'jul': 7,
        'aug': 8, 'ogo': 8, 'sep': 9, 'oct': 10, 'okt': 10, 'nov': 11, 'dec': 12, 'dis': 12}
@@ -65,28 +65,48 @@ def bersih(v):
     return re.sub(r'\s+', ' ', str(v or '')).strip()
 
 
+def lajur(hd, *awalan):
+    """Indeks lajur pertama yang tajuknya bermula dengan salah satu awalan (atau None)."""
+    for j, x in enumerate(hd):
+        if any(x.upper().startswith(w) for w in awalan):
+            return j
+    return None
+
+
+def sel(r, j):
+    return bersih(r[j]) if j is not None and j < len(r) else ''
+
+
 def baca(ws, cari):
     baris = list(ws.iter_rows(values_only=True))
-    h = next(i for i, r in enumerate(baris) if bersih(r[0]).upper() == 'MINGGU')
+    h = next(i for i, r in enumerate(baris) if bersih(r[0]).upper().startswith('MINGGU'))
     hd = [str(x or '') for x in baris[h]]
     lt = [j for j, x in enumerate(hd) if x.upper().startswith('TUGAS')]
-    lp = next(j for j, x in enumerate(hd) if x.upper().startswith('PEMANTAU'))
+    lk, lg, lp = lajur(hd, 'KUMPULAN'), lajur(hd, 'GILIRAN'), lajur(hd, 'PEMANTAU')
+    lh, ls, lb = lajur(hd, 'HARI'), lajur(hd, 'SABTU'), lajur(hd, 'MBMMBI')
+    ln, lc = lajur(hd, 'NILAI'), lajur(hd, 'CUTI DALAM', 'CATATAN')
     tugas = [bersih(' '.join(hd[j].split('\n')[1:])) for j in lt]
     minggu, nota = [], []
     for r in baris[h + 1:]:
-        a = bersih(r[0])
+        a = sel(r, 0)
         if a.upper().startswith('NOTA'):
             nota.append(re.sub(r'^Nota:\s*', '', a, flags=re.I))
             continue
-        if a.isdigit():
-            ahli = [cari(bersih(r[j])) for j in lt if bersih(r[j]) not in ('', '–', '-')]
-            no_k = int(re.sub(r'\D', '', bersih(r[3])) or 0)
-            minggu.append({'m': int(a), 'a': tarikh(r[1]), 'b': tarikh(r[2]), 'k': no_k, 'g': int(float(r[4] or 0)),
-                           'p': bersih(r[lp]), 'ahli': ahli, 'bm': bersih(r[lp + 1]), 'nilai': bersih(r[lp + 2])})
-        elif tarikh(r[1]) and bersih(r[3]):
-            minggu.append({'m': 0, 'a': tarikh(r[1]), 'b': tarikh(r[2]), 'cuti': bersih(r[3])})
+        no = int(re.sub(r'\D', '', a) or 0)
+        kump = sel(r, lk)
+        if re.match(r'KUMPULAN\s*\d', kump, re.I):
+            ahli = [cari(sel(r, j)) for j in lt if sel(r, j) not in ('', '–', '-')]
+            catat = [] if lc is None or lc >= len(r) or not r[lc] else [bersih(x) for x in str(r[lc]).split('\n') if bersih(x)]
+            minggu.append({'m': no, 'a': tarikh(r[1]), 'b': tarikh(r[2]), 'k': int(re.sub(r'\D', '', kump)),
+                           'g': int(float(sel(r, lg) or 0)), 'p': sel(r, lp), 'ahli': ahli, 'bm': sel(r, lb),
+                           'nilai': sel(r, ln), 'hari': int(float(sel(r, lh) or 0)) if lh is not None else 5,
+                           'sabtu': tarikh(r[ls]) if ls is not None else '', 'catat': catat})
+        elif tarikh(r[1]) and kump.upper().startswith('CUTI') or (tarikh(r[1]) and kump and lh is None):
+            teks = re.sub(r'\(\s*tiada giliran[^)]*\)', '', kump, flags=re.I)
+            teks = bersih(re.sub(r'^CUTI\s*[—–-]\s*', '', teks))
+            minggu.append({'m': 0, 'tm': no, 'a': tarikh(r[1]), 'b': tarikh(r[2]), 'cuti': teks})
         elif a.upper().startswith('CUTI'):
-            minggu.append({'m': 0, 'a': '', 'b': '', 'cuti': a})
+            minggu.append({'m': 0, 'tm': 0, 'a': '', 'b': '', 'cuti': a})
     return tugas, minggu, nota
 
 
@@ -101,20 +121,23 @@ def main(xlsx):
     for x in mp:
         y = pt.get(x['a'], {})
         if 'cuti' in x:
-            minggu.append([0, x['a'], x['b'], x['cuti']])
+            minggu.append([0, x['a'], x['b'], x['cuti'], x['tm']])
         else:
             minggu.append([x['m'], x['a'], x['b'], [x['k'], x['g'], x['p'], x['ahli']],
-                           [y.get('k', 0), y.get('g', 0), y.get('p', ''), y.get('ahli', [])], x['bm'], x['nilai']])
+                           [y.get('k', 0), y.get('g', 0), y.get('p', ''), y.get('ahli', [])],
+                           x['bm'] or y.get('bm', ''), x['nilai'] or y.get('nilai', ''), x['hari'], x['sabtu'], x['catat']])
     nota = list(dict.fromkeys(np_ + nt))
     hari = dt.date.today().strftime('%d.%m.%Y')
     out = (f'/* Dijana oleh alat/kemas_kini_bertugas.py daripada "JADUAL BERTUGAS GURU 2027" pada {hari}.\n'
            '   Jangan sunting dengan tangan: kemas kini Google Sheet, kemudian jana semula.\n'
-           '   minggu: [no, mula, hingga, [kumpulan, giliran, pemantau, [ahli ikut Tugas 1..4]] pagi, [...] petang, MBMMBI, nilai]\n'
+           '   minggu bertugas: [no takwim, mula, hingga, [kumpulan, giliran, pemantau, [ahli ikut Tugas 1..4]] pagi, [...] petang,\n'
+           '                     MBMMBI, nilai, hari sekolah, Sabtu Program, [catatan cuti]]\n'
+           '   minggu cuti: [0, mula, hingga, keterangan, no takwim]\n'
            '   ahli: nombor = indeks STAF dalam data.js; teks = nama tanpa padanan. */\n'
            f'const BERTUGAS_KEMASKINI = {json.dumps(hari)};\n'
            f'const BERTUGAS_SHEET = {json.dumps(SHEET)};\n'
            f'const BERTUGAS = {json.dumps({"tugas": {"pagi": tp, "petang": tt}, "nota": nota, "minggu": minggu}, ensure_ascii=False, separators=(",", ":"))};\n')
-    (LAMAN / 'bertugas.js').write_text(out, encoding='utf-8')
+    (LAMAN / 'bertugas.js').write_text(out, encoding='utf-8', newline='\n')
     n = sum(1 for m in minggu if m[0])
     print(f'Siap: {n} minggu bertugas, {len(minggu) - n} baris cuti -> bertugas.js')
 

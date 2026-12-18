@@ -284,8 +284,8 @@ const btHurai = (ses, k, n) => {
   return (BERTUGAS.tugas[ses][k] || '').replace(/\s*\(.*?\)\s*/g, ' ').trim().split(/\s*\/\s*/).join(' · ');
 };
 const BTW = ADA_BT ? BERTUGAS.minggu.map(r => r[0]
-  ? { no: r[0], a: tarikh(r[1]), b: tarikh(r[2]), pagi: { k: r[3][0], g: r[3][1], p: r[3][2], ahli: r[3][3] }, petang: { k: r[4][0], g: r[4][1], p: r[4][2], ahli: r[4][3] }, bm: r[5], nilai: r[6] }
-  : { no: 0, a: r[1] ? tarikh(r[1]) : null, b: r[2] ? tarikh(r[2]) : null, cuti: r[3] }).filter(w => w.a) : [];
+  ? { no: r[0], a: tarikh(r[1]), b: tarikh(r[2]), pagi: { k: r[3][0], g: r[3][1], p: r[3][2], ahli: r[3][3] }, petang: { k: r[4][0], g: r[4][1], p: r[4][2], ahli: r[4][3] }, bm: r[5], nilai: r[6], hari: r[7] ?? 5, sabtu: r[8] ? tarikh(r[8]) : null, catat: r[9] || [] }
+  : { no: 0, tm: r[4] || 0, a: r[1] ? tarikh(r[1]) : null, b: r[2] ? tarikh(r[2]) : null, cuti: r[3] }).filter(w => w.a) : [];
 const BT_AKHIR = ADA_BT ? (BERTUGAS.minggu.find(r => !r[0] && !r[1]) || [])[3] : '';
 const btOrang = x => typeof x === 'number' ? staf(x) : { nama: x, foto: '' };
 const btAv = (o, cls = '') => o.foto ? `<img src="${o.foto}" alt="" loading="lazy" width="62" height="62"${cls}>` : `<span class="av"${cls}>${esc(o.nama[0])}</span>`;
@@ -326,11 +326,14 @@ function renderBtMinggu() {
     kls = ' ini';
   } else st = btSel < btIni ? 'Minggu lepas' : `${Math.round(beza(t, w.a) / 7)} minggu lagi`;
   $('#bt-w').innerHTML = `<button type="button" class="ib" id="bt-p" aria-label="Minggu sebelum"${btSel === 0 ? ' disabled' : ''}>${I.l}</button>
-    <div class="bwt"><span class="bst${kls}">${esc(st)}</span><b>${w.no ? `Minggu ${w.no}` : 'Cuti sekolah'}</b><span>${esc(julat(w))}</span></div>
+    <div class="bwt"><span class="bst${kls}">${esc(st)}</span><b>${w.no ? `Minggu ${w.no}` : w.tm ? `Minggu ${w.tm} · Cuti` : 'Cuti sekolah'}</b><span>${esc(julat(w))}</span></div>
     <button type="button" class="ib" id="bt-n" aria-label="Minggu berikut"${btSel === BTW.length - 1 ? ' disabled' : ''}>${I.r}</button>
     ${btSel !== Math.min(btIni, BTW.length - 1) ? '<button type="button" class="bini" id="bt-i">Kembali ke minggu ini</button>' : ''}
-    ${w.no ? `<div class="bchip"><span class="nl"><small>Nilai bulan ini</small><b>${esc(w.nilai)}</b></span>
-      <span><small>MBMMBI</small>${w.bm === 'BM' ? 'Bahasa Melayu' : 'Bahasa Inggeris'}</span><span><small>PPDa</small>5 minit anti dadah</span></div>` : ''}`;
+    ${w.no ? `<div class="bchip"><span class="hs${w.hari < 5 ? ' kur' : ''}"><small>Hari sekolah</small><b>${w.hari} hari</b></span>
+      <span class="${w.sabtu ? 'sp' : 'tsp'}"><small>Sabtu Program</small>${w.sabtu ? `Sabtu, ${fmtP(w.sabtu)}` : 'Tiada'}</span>
+      ${w.nilai ? `<span class="nl"><small>Nilai bulan ini</small><b>${esc(w.nilai)}</b></span>` : ''}
+      ${w.bm ? `<span><small>MBMMBI</small>${w.bm === 'BM' ? 'Bahasa Melayu' : 'Bahasa Inggeris'}</span>` : ''}<span><small>PPDa</small>5 minit anti dadah</span></div>
+      ${w.catat.length ? `<div class="bcat"><b>Cuti dalam minggu ini</b><ul>${w.catat.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}` : ''}`;
   if (w.no) $('#bt-s').innerHTML = btSesi(w, 'pagi') + btSesi(w, 'petang');
   else {
     const j = btSeterusnya(btSel), n = BTW[j];
@@ -366,9 +369,9 @@ function renderBtSaya() {
   if (!gr.length) { $('#bt-gr').innerHTML = ''; return; }
   const o = btOrang(isNaN(btSaya) ? btSaya : +btSaya), g0 = gr[0], w0 = BTW[g0.i];
   const nx = gr.find(g => g.i >= btIni);
-  const ketua = gr.filter(g => g.k === 0).length;
+  const ketua = gr.filter(g => g.k === 0).length, jh = gr.reduce((t, g) => t + BTW[g.i].hari, 0), js = gr.filter(g => BTW[g.i].sabtu).length;
   $('#bt-gr').innerHTML = `<div class="bgr">${btAv(o)}<div><h4>${esc(o.nama)}</h4>
-    <p>Sesi ${g0.ses} · Kumpulan ${w0[g0.ses].k} · ${gr.length} kali bertugas pada 2027 (${ketua} kali sebagai ketua mingguan)</p>
+    <p>Sesi ${g0.ses} · Kumpulan ${w0[g0.ses].k} · ${gr.length} minggu bertugas pada 2027: ${jh} hari sekolah + ${js} Sabtu Program (${ketua} kali sebagai ketua mingguan)</p>
     ${nx ? `<span class="nx">Giliran seterusnya: <b>Minggu ${BTW[nx.i].no}</b> ${esc(fmtP(BTW[nx.i].a))} – ${esc(fmtP(BTW[nx.i].b))} · ${esc(btPeranan(nx.ses, nx.k, nx.n))}${nx.i === btIni ? ' · <b>minggu ini</b>' : ` · ${beza(hariIni(), BTW[nx.i].a)} hari lagi`}</span>` : '<span class="nx">Semua giliran 2027 telah selesai. Terima kasih!</span>'}</div>
     <div class="bgl">${gr.map(g => `<button type="button" class="r${g.k + 1}${g.i < btIni ? ' lalu' : ''}" data-btw="${g.i}" data-skrol><b>M${BTW[g.i].no}</b>${esc(fmtP(BTW[g.i].a))}<span>${esc(btPeranan(g.ses, g.k, g.n))}</span></button>`).join('')}</div></div>`;
 }
@@ -377,12 +380,12 @@ function renderBertugas() {
   $('#bt-sheet').href = BERTUGAS_SHEET;
   $('#bt-lead').textContent += ` Data dikemas kini ${BERTUGAS_KEMASKINI}.`;
   $('#bt-yr').innerHTML = BTW.map((w, i) => w.no
-    ? `<button type="button" class="by${i < btIni ? ' lalu' : ''}${i === btIni ? ' ini' : ''}" data-btw="${i}" aria-label="Minggu ${w.no}, ${fmtP(w.a)}: kumpulan ${w.pagi.k} pagi, kumpulan ${w.petang.k} petang">
+    ? `<button type="button" class="by${w.hari < 5 ? ' sep' : ''}${i < btIni ? ' lalu' : ''}${i === btIni ? ' ini' : ''}" data-btw="${i}" aria-label="Minggu ${w.no}, ${fmtP(w.a)}${w.hari < 5 ? `, ${w.hari} hari sekolah` : ''}: kumpulan ${w.pagi.k} pagi, kumpulan ${w.petang.k} petang">
         <b>M${w.no}</b><span>${fmt(w.a)}</span><i style="--c:${BT_PAGI[w.pagi.k - 1]}">Pg ${w.pagi.k}</i><i style="--c:${BT_PETANG[w.petang.k - 1]}">Pt ${w.petang.k}</i></button>`
-    : `<button type="button" class="by cuti${i < btIni ? ' lalu' : ''}${i === btIni ? ' ini' : ''}" data-btw="${i}" aria-label="Cuti sekolah, ${fmtP(w.a)}"><b>Cuti</b><span>${fmt(w.a)}</span><i>Tiada</i></button>`).join('')
+    : `<button type="button" class="by cuti${i < btIni ? ' lalu' : ''}${i === btIni ? ' ini' : ''}" data-btw="${i}" aria-label="Cuti sekolah, ${fmtP(w.a)}"><b>${w.tm ? `M${w.tm}` : 'Cuti'}</b><span>${fmt(w.a)}</span><i>Tiada</i></button>`).join('')
     + (BT_AKHIR ? `<div class="by cuti" style="grid-column:span 2;cursor:default"><b>Cuti akhir</b><span>${esc((BT_AKHIR.match(/\((.*)\)/) || [, ''])[1])}</span></div>` : '');
   $('#bt-leg').innerHTML = BT_PAGI.map((c, k) => `<span style="--c:${c}">Pg ${k + 1}</span>`).join('') + BT_PETANG.map((c, k) => `<span style="--c:${c}">Pt ${k + 1}</span>`).join('')
-    + '<span style="--c:#0ea5b7">Cuti</span><span style="--c:transparent">Pg = sesi pagi · Pt = sesi petang · nombor = kumpulan</span>';
+    + '<span style="--c:#0ea5b7">Cuti (tiada giliran)</span><span style="--c:#f97316">Garis jingga: minggu ada hari cuti</span><span style="--c:transparent">Pg = sesi pagi · Pt = sesi petang · nombor = kumpulan</span>';
   // senarai nama: ikut kumpulan, sesi pagi dulu
   const kump = { pagi: {}, petang: {} };
   BTW.forEach(w => { if (w.no) ['pagi', 'petang'].forEach(s => { kump[s][w[s].k] ??= w[s].ahli; }); });

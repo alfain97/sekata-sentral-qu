@@ -317,6 +317,11 @@ dialog.lebar{width:min(1500px,calc(100% - 24px))}
 .bchip span{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1c;font-size:14px}
 .bchip span small{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .bchip .nl{background:linear-gradient(90deg,#f7c84326,#f7c8430d);border-color:#f7c84366}.bchip .nl b{color:var(--gold)}
+.bchip .kur{background:#f973161f;border-color:#f9731666}.bchip .kur b{color:#fdba74}
+.bchip .sp{background:#2563eb24;border-color:#3b82f666}.bchip .tsp{color:var(--mut)}
+.bcat{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:10px 14px;border-radius:10px;background:#f9731614;border:1px solid #f9731655;border-left:4px solid #f97316;font-size:14px}
+.bcat b{color:#fdba74;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.bcat ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px}
 .bss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:20px}
 .bsc{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--kc) 22%,#17171d) 0,#15151b 46%);border:1px solid #ffffff14;box-shadow:0 18px 40px #0006;display:flex;flex-direction:column;animation:bmasuk .45s ease both}
 .bsc+.bsc{animation-delay:.08s}
@@ -376,6 +381,7 @@ dialog.lebar{width:min(1500px,calc(100% - 24px))}
 .by i{display:block;font-style:normal;font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:4px;color:#111;background:var(--c)}
 .by.cuti{background:repeating-linear-gradient(135deg,#0ea5b72e 0 6px,#0ea5b712 6px 12px);border-color:#0ea5b755}
 .by.cuti i{background:#0ea5b7;color:#fff}
+.by.sep{border-bottom:3px solid #f97316}
 .by.lalu{opacity:.55}
 .by.ini::after{content:"KINI";position:absolute;top:6px;right:6px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--red);padding:1px 5px;border-radius:4px}
 .by[aria-pressed=true]{background:#2a2a33;box-shadow:inset 0 0 0 2px #fff;opacity:1}
@@ -635,7 +641,7 @@ dialog[open]{animation:pop .25s ease}
 <script src="data.js?v=11"></script>
 <script src="buku.js?v=1"></script>
 <script src="takwim.js?v=11"></script>
-<script src="bertugas.js?v=1"></script>
-<script src="app.js?v=13"></script>
+<script src="bertugas.js?v=2"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
