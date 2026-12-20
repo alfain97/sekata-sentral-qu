@@ -140,7 +140,7 @@ function renderBuku() {
 
 /* ================= carta organisasi ================= */
 const kadCarta = ([id, t, d, sb]) => `<button type="button" class="ct" data-carta="${id}" aria-label="${esc(t)}. ${esc(d)}. Buka carta">
-  <span class="im"><img src="assets/carta/${id}-k.webp" alt="" loading="lazy"></span>
+  <span class="im"><img src="assets/carta/${id}-k.webp?v=2" alt="" loading="lazy"></span>
   <span class="tx"><span class="sb">${esc(sb)}</span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`;
 function renderCarta() {
   const rasmi = CARTA.filter(c => c[3].startsWith('Rasmi')), lain = CARTA.filter(c => !c[3].startsWith('Rasmi'));
@@ -151,7 +151,7 @@ function renderCarta() {
 }
 function modalCarta(id) {
   const k = CARTA.findIndex(c => c[0] === id); if (k < 0) return;
-  const [, t, d, sb] = CARTA[k], src = `assets/carta/${id}.webp`;
+  const [, t, d, sb] = CARTA[k], src = `assets/carta/${id}.webp?v=2`;
   const pv = CARTA[(k + CARTA.length - 1) % CARTA.length], nx = CARTA[(k + 1) % CARTA.length];
   bukaModal(`<div class="cv-hd"><div><span class="sb">${esc(sb)}</span><h2>${esc(t)}</h2><p>${esc(d)}</p></div>
     <div class="btns"><button type="button" class="ib o" data-carta="${pv[0]}" aria-label="Carta sebelumnya: ${esc(pv[1])}">${I.l}</button>

@@ -33,7 +33,7 @@ const STAF = [
   ['Nimah @ Sabrina binti Abdul Rajak', 'Ketua Panitia Bahasa Melayu', 'Guru Pagi'],
   ['Nor Hasni binti Mohamed', 'Penyelaras Perpustakaan dan Media', 'Guru Petang'],
   ['Noraini binti Bandu', 'Ketua Unit SPBT', 'Guru Pagi'],
-  ['Nordiana binti Mat Janih', 'Ketua Panitia Pendidikan Moral', 'Guru Petang'],
+  ['Nordiana binti Mat Janih', 'Ketua Unit KWAPM', 'Guru Petang'],
   ['Norliana binti Taking', 'Setiausaha HEM', 'Guru Petang'],
   ['Nur Farzana binti Salim@Abdul Salim', 'Penolong Setiausaha Kurikulum', 'Guru Petang'],
   ['Nur Syaidatul Aqilah binti Omar', 'Ketua Panitia Matematik', 'Guru Pagi'],
@@ -56,7 +56,7 @@ const STAF = [
   ["Nur'Aisyah binti Zainal", 'Pembantu Pengurusan Murid (Prasekolah)', 'AKP'],
 ].map(([nama, jawatan, sidang], i) => ({ n: i + 1, nama, jawatan, sidang, foto: `assets/staf/${String(i + 1).padStart(2, '0')}.webp` }));
 
-/* ---------- Tugas 2027 setiap warga (SeKATA AgihTugas 10 Dis 2026 + Carta Organisasi 2027) ----------
+/* ---------- Tugas 2027 setiap warga (SeKATA AgihTugas 20 Dis 2026 + Carta Organisasi 2027) ----------
    no. staf -> senarai tugas */
 const TUGAS = {
   1: ['Pengerusi semua jawatankuasa sekolah'],
@@ -70,8 +70,8 @@ const TUGAS = {
   9: ['Guru Kelas 2 UPM', 'Penyelaras PBS / PBD'],
   10: ['Penyelaras PAJSK', 'KP Pendidikan Jasmani dan Kesihatan', 'Penyelaras Unit ICT', 'Pengurus P.A Sistem Sekolah'],
   11: ['Ketua Penasihat BSMM', 'KP Bahasa Inggeris', 'Bendahari PIBG'],
-  12: ['Penyelaras Unit Beruniform', 'Penyelaras IPPK dan BMI Prasekolah', 'Penyelaras Prasekolah', 'Admin Facebook Sekolah'],
-  13: ['Setiausaha Kokurikulum', 'Penyelaras HIP', 'Penyelaras Peningkatan Profesionalisme Guru', 'Guru Disiplin'],
+  12: ['Penyelaras Unit Beruniform', 'Penyelaras IPPK dan BMI Prasekolah', 'Penyelaras Prasekolah', 'Admin TikTok Sekolah'],
+  13: ['Setiausaha Kokurikulum', 'KP Pendidikan Moral', 'Penyelaras HIP', 'Penyelaras Peningkatan Profesionalisme Guru', 'Guru Disiplin'],
   14: ['Guru (opsyen MT/PJ)'],
   15: ['Ketua Unit Prasekolah (HEM)', 'Ketua Penasihat Kriket', 'Penyelaras SMPK dan SKPK Prasekolah', 'Guru Perhubungan Luar'],
   16: ['Ketua Unit Bimbingan dan Kaunseling', 'Ketua Penasihat Kelab Kerjaya', 'Penyelaras PAK21', 'Penyelaras Aktiviti Pembukaan Semula Sekolah'],
@@ -82,11 +82,11 @@ const TUGAS = {
   21: ['Ketua Unit Maklumat Murid / APDM', 'KP Bahasa Melayu', 'Ketua Bilik Guru'],
   22: ['Ketua Unit PPDa', 'Ketua Penasihat Kelab Kesenian & Kebudayaan', 'Penyelaras Perpustakaan dan Media'],
   23: ['Ketua Unit SPBT', 'Guru Kelas 4 UPM', 'Ketua Penasihat TKRS'],
-  24: ['Ketua Unit KWAPM', 'Guru Kelas 1 UKM', 'KP Pendidikan Moral', 'Penyelaras Pusat Sumber (Petang)', 'Penyelaras PLaN'],
+  24: ['Ketua Unit KWAPM', 'Guru Kelas 1 UKM', 'Penyelaras Pusat Sumber (Petang)', 'Penyelaras PLaN', 'Admin Facebook Sekolah', 'Penyelaras Perpaduan'],
   25: ['Setiausaha HEM', 'Guru Kelas 1 UPM', 'Ketua Penasihat Kelab Bahasa Inggeris', 'Penyelaras SPLKPM'],
   26: ['Penyelaras Tahun 3', 'Guru Kelas 3 UPM', 'Timbalan Setiausaha Kokurikulum', 'Penyelaras Sukan dan Permainan', 'Penolong Setiausaha Kurikulum', 'Dokumentasi Sekolah'],
   27: ['Ketua Unit RMT', 'Ketua Penasihat Kelab Doktor Muda', 'KP Matematik', 'Juru Audit Dalaman', 'Admin Facebook Sekolah'],
-  28: ['Guru Kelas 2 UKM', 'Ketua Penasihat Pandu Puteri Tunas', 'Penolong Setiausaha Sekolah', 'Penyelaras Surau'],
+  28: ['Guru Kelas 2 UKM', 'Ketua Penasihat Pandu Puteri Tunas', 'Penolong Setiausaha Sekolah', 'Penyelaras Surau', 'Admin TikTok Sekolah'],
   29: ['Ketua Unit Susu RMT', 'Penyelaras Tahun 1', 'Guru Kelas 1 UMS', 'KP Pendidikan Seni Visual', 'Penyelaras Transisi'],
   30: ['Ketua Unit Bantuan Alat Tulis / Pakaian', 'Guru Kelas 6 UMS', 'Ketua Jurulatih Bola Sepak', 'Setiausaha PIBG'],
   31: ['Ketua Unit Kebersihan dan Keceriaan', 'Penyelaras Pemulihan'],
@@ -181,7 +181,7 @@ const UNIT = [
         ['Sejarah', '1rO6_70dBaxgPfl1QNgHGjYAw2q_xXA0c', 33],
         ['Pendidikan Islam', '1mBY1RprnF9mrCsVMT9F0UyMEgQcnDRu2', 7],
         ['Bahasa Arab', '1xgg3kbAjz6BY0LE7DXMVfWIbLImm8aaC', 38],
-        ['Pendidikan Moral', '1u-05ILNrbQQNxolTxZgO3xFgIzNdnkX-', 24],
+        ['Pendidikan Moral', '1u-05ILNrbQQNxolTxZgO3xFgIzNdnkX-', 13],
         ['Reka Bentuk & Teknologi', '1SuFMLO6W1-gSYk6XiaNBPS0GpvtgXpfB', 8],
         ['Pendidikan Seni Visual', '1FQ8BpYpc1_iOzLKbgPEaDqmISud8DZXd', 29],
         ['Pendidikan Muzik', '1vGMJgwNGEan8Jqo6aSgd1XviS50C09pE', 34],

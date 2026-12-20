@@ -73,7 +73,7 @@ def ayat(t):
 
 
 def main(pdf):
-    d = pymupdf.open(pdf)
+    d = pymupdf.open(stream=Path(pdf).read_bytes(), filetype="pdf")  # salinan memori: selamat jika fail diganti semasa berjalan
     out = AKAR / 'assets' / 'buku'
     (out / 't').mkdir(parents=True, exist_ok=True)
     try:
