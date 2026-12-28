@@ -295,6 +295,10 @@ const PANTAS = [
   ['TikTok', 'https://www.tiktok.com/@sk.kem.kabota.off', 'Klip aktiviti murid'],
 ];
 
+/* ---------- Dashboard Guru (Apps Script, log masuk DELIMa) ----------
+   Tampal URL Web App yang berakhir dengan /exec. Selagi kosong, bahagian Dashboard Guru tidak dipaparkan. */
+const DASHBOARD_URL = '';
+
 /* ---------- 10 teratas (tajuk mesti sama dengan senarai unit) ---------- */
 const TOP10 = ['Buku Pengurusan Sekolah MySG', 'Takwim Sekolah', 'Jadual Guru Bertugas', 'Pengurusan PBS / PBD',
   'Minit Mesyuarat Pengurusan Sekolah', 'DELIMa Guru dan Murid', 'SSDM', 'Pendaftaran Perdana', 'Pengurusan SKPM SK@S', 'Cuti Peristiwa'];

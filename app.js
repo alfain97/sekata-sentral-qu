@@ -517,6 +517,16 @@ function cari() {
     : `<p class="ckos">Tiada padanan untuk “${esc(Q.value)}”.</p>`;
 }
 
+/* ================= dashboard guru ================= */
+function renderDashboard() {
+  const url = typeof DASHBOARD_URL === 'string' ? DASHBOARD_URL.trim() : '';
+  const ada = /^https:\/\/script\.google\.com\/.+\/exec$/.test(url);
+  $('#dashboard').hidden = $('#nav-dg').hidden = !ada;
+  if (!ada) return;
+  $('#dg-b').href = url;
+  $('#dg-g').innerHTML = STAF.filter(s => s.sidang !== 'AKP').map(s => `<a href="${esc(url)}?g=${s.n}" target="_blank" rel="noopener"><img src="${s.foto}" alt="" loading="lazy">${esc(s.nama)}</a>`).join('');
+}
+
 /* ================= profil ================= */
 const PROF = [
   { id: 'guru', av: 'G', nama: 'Guru & staf', d: 'Folder Drive unit dahulu', w: '#e3262f' },
@@ -525,10 +535,10 @@ const PROF = [
   { id: 'pelawat', av: 'P', nama: 'Pelawat', d: 'Kenali SeKATA', w: '#0ea5b7' },
 ];
 const SUSUN = {
-  guru: ['terkini', 'senarai', 'top', 'pantas', 'bertugas', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'kenali', 'kalendar'],
-  ibubapa: ['terkini', 'senarai', 'kalendar', 'pantas', 'hem', 'kenali', 'buku', 'warga', 'bertugas', 'carta', 'kokurikulum', 'kurikulum', 'top', 'pentadbiran'],
-  murid: ['terkini', 'senarai', 'kalendar', 'kokurikulum', 'pantas', 'kenali', 'warga', 'bertugas', 'carta', 'buku', 'hem', 'kurikulum', 'top', 'pentadbiran'],
-  pelawat: ['terkini', 'senarai', 'kenali', 'pantas', 'kalendar', 'warga', 'carta', 'buku', 'kokurikulum', 'hem', 'kurikulum', 'bertugas', 'top', 'pentadbiran'],
+  guru: ['terkini', 'senarai', 'dashboard', 'top', 'pantas', 'bertugas', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'kenali', 'kalendar'],
+  ibubapa: ['terkini', 'senarai', 'kalendar', 'pantas', 'hem', 'kenali', 'buku', 'warga', 'bertugas', 'carta', 'kokurikulum', 'kurikulum', 'top', 'pentadbiran', 'dashboard'],
+  murid: ['terkini', 'senarai', 'kalendar', 'kokurikulum', 'pantas', 'kenali', 'warga', 'bertugas', 'carta', 'buku', 'hem', 'kurikulum', 'top', 'pentadbiran', 'dashboard'],
+  pelawat: ['terkini', 'senarai', 'kenali', 'pantas', 'kalendar', 'warga', 'carta', 'buku', 'kokurikulum', 'hem', 'kurikulum', 'bertugas', 'top', 'pentadbiran', 'dashboard'],
 };
 function pakaiProfil(id) {
   const p = PROF.find(x => x.id === id) || PROF[0];
@@ -609,14 +619,14 @@ const navObs = new IntersectionObserver(es => es.forEach(en => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 
 /* ================= mula ================= */
-renderTop(); renderPantas(); renderUnits(); renderWarga(); renderCarta(); renderBuku(); renderKenali(); renderBertugas(); renderKalendar(); renderPeribadi();
+renderTop(); renderPantas(); renderUnits(); renderWarga(); renderCarta(); renderBuku(); renderKenali(); renderBertugas(); renderDashboard(); renderKalendar(); renderPeribadi();
 $('#dots').innerHTML = HERO.map((h, k) => `<button type="button" aria-label="Sorotan ${k + 1}: ${esc(h.h)}"></button>`).join('');
 $('#dots').onclick = e => { const b = e.target.closest('button'); if (b) { hero([...$('#dots').children].indexOf(b)); heroAuto(); } };
 const HR = $('#utama');
 HR.addEventListener('mouseenter', () => hpause = true); HR.addEventListener('mouseleave', () => hpause = false);
 HR.addEventListener('focusin', () => hpause = true); HR.addEventListener('focusout', () => hpause = false);
 hero(0); heroAuto(); initArr();
-['utama', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'bertugas', 'kalendar', 'senarai'].forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+['utama', 'pentadbiran', 'kurikulum', 'hem', 'kokurikulum', 'warga', 'carta', 'buku', 'dashboard', 'bertugas', 'kalendar', 'senarai'].forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
 pakaiProfil(store.get('sk-profil', 'guru'));
 
 const intro = $('#intro');
