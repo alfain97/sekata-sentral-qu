@@ -297,7 +297,7 @@ const PANTAS = [
 
 /* ---------- Dashboard Guru (Apps Script, log masuk DELIMa) ----------
    Tampal URL Web App yang berakhir dengan /exec. Selagi kosong, bahagian Dashboard Guru tidak dipaparkan. */
-const DASHBOARD_URL = '';
+const DASHBOARD_URL = 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyJlAr-iFGDXY11zLJLRyCATB7AgZV7CTi_kanNqognzsmKfjZbCEFFUwekGiAIuvvyFA/exec';
 
 /* ---------- 10 teratas (tajuk mesti sama dengan senarai unit) ---------- */
 const TOP10 = ['Buku Pengurusan Sekolah MySG', 'Takwim Sekolah', 'Jadual Guru Bertugas', 'Pengurusan PBS / PBD',
