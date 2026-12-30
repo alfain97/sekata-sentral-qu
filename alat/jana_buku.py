@@ -102,6 +102,11 @@ def main(pdf):
         k.thumbnail((LEBAR_K, LEBAR_K * 2))
         k.save(out / 't' / f'{n:03d}.webp', quality=72)
         bersih = re.sub(r'JP\s*\(SB\)\s*\S*', '', teks)
+        # buang juga nilai No. Fail berformat lain (cth. A-12345): semua perkataan bernombor di kanan label
+        for r in p.search_for('NO. FAIL JABATAN'):
+            for w in p.get_text('words'):
+                if w[0] > r.x1 and abs((w[1] + w[3]) / 2 - (r.y0 + r.y1) / 2) < 9 and re.search(r'\d', w[4]):
+                    bersih = bersih.replace(w[4], '')
         bersih = re.sub(r'\s+', ' ', bersih).strip()
         hal.append([ayat(tajuk_halaman(p, n)), bersih])
         print(n, hal[-1][0])
