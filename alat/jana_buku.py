@@ -35,17 +35,17 @@ BAB = [  # [no, tajuk, m/s mula, m/s akhir]
     ['01', 'Maklumat peribadi & surat kuasa', 4, 5],
     ['02', 'Kata alu-aluan & profil sekolah', 6, 8],
     ['03', 'Identiti, lagu & hala tuju', 9, 12],
-    ['04', 'Direktori staf SeKATA', 13, 27],
-    ['05', 'SeKATA 2027, aspirasi Guru Besar & RPM', 28, 40],
-    ['06', 'Pengurusan organisasi', 41, 67],
-    ['07', 'Pengurusan kurikulum', 68, 92],
-    ['08', 'Pengurusan hal ehwal murid', 93, 108],
-    ['09', 'Pengurusan kokurikulum', 109, 124],
-    ['', 'Penutup, indeks & pengesahan', 125, 133],
+    ['04', 'Direktori staf SeKATA', 13, 28],
+    ['05', 'SeKATA 2027, aspirasi Guru Besar & RPM', 29, 41],
+    ['06', 'Pengurusan organisasi', 42, 68],
+    ['07', 'Pengurusan kurikulum', 69, 93],
+    ['08', 'Pengurusan hal ehwal murid', 94, 109],
+    ['09', 'Pengurusan kokurikulum', 110, 125],
+    ['', 'Penutup, indeks & pengesahan', 126, 134],
 ]
 TAJUK_TETAP = {1: 'Kulit hadapan', 2: 'Maklumat sekolah', 3: 'Kandungan', 8: 'Sejarah ringkas',
                9: 'Identiti dan nilai', 10: 'Lagu & ikrar murid', 11: 'Hala tuju',
-               31: 'Aspirasi Guru Besar 2027', 32: 'Istimewa: RPM 2026–2035'}
+               32: 'Aspirasi Guru Besar 2027', 33: 'Istimewa: RPM 2026–2035'}
 
 
 def tajuk_halaman(p, n):

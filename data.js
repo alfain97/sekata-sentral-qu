@@ -7,7 +7,7 @@
 
 const D = id => 'https://drive.google.com/drive/folders/' + id;
 
-/* ---------- Warga SeKATA 2027 (ikut Direktori Staf m/s 13–27) ----------
+/* ---------- Warga SeKATA 2027 (ikut Direktori Staf m/s 13–28) ----------
    [nama, jawatan utama, sidang]  — gambar: assets/staf/NN.webp (ikut susunan) */
 const STAF = [
   ['Rosly bin Hussin', 'Guru Besar', 'Pentadbir'],
@@ -54,6 +54,10 @@ const STAF = [
   ['Jumatiah binti Kasim', 'Pembantu Pengurusan Murid (Prasekolah)', 'AKP'],
   ['Muhammad Nazir bin Samsudin', 'Pembantu Tadbir (Fail, Pendaftaran Murid)', 'AKP'],
   ["Nur'Aisyah binti Zainal", 'Pembantu Pengurusan Murid (Prasekolah)', 'AKP'],
+  // guru baharu 2027: ditambah di hujung supaya no. staf dan gambar sedia ada tidak berubah
+  ["Ahmad Rifa'i bin Syamsuddin", 'Guru Akademik', 'Guru Baharu'],
+  ['Hafizah Puspa binti Mohd Jubaidi', 'Guru Akademik', 'Guru Baharu'],
+  ['Salim bin Yuci', 'Guru Akademik', 'Guru Baharu'],
 ].map(([nama, jawatan, sidang], i) => ({ n: i + 1, nama, jawatan, sidang, foto: `assets/staf/${String(i + 1).padStart(2, '0')}.webp` }));
 
 /* ---------- Tugas 2027 setiap warga (SeKATA AgihTugas 20 Dis 2026 + Carta Organisasi 2027) ----------
@@ -103,6 +107,9 @@ const TUGAS = {
   42: ['Pembantu Pengurusan Murid Prasekolah', 'Pendaftaran Prasekolah'],
   43: ['Fail dan fotostat', 'Pendaftaran Murid Tahun 1', 'P.A Sistem'],
   44: ['Pembantu Pengurusan Murid Prasekolah', 'Pendaftaran Prasekolah'],
+  45: ['Tugas belum ditetapkan (guru baharu, melapor diri 4 Januari 2027)'],
+  46: ['Tugas belum ditetapkan (guru baharu, melapor diri 4 Januari 2027)'],
+  47: ['Tugas belum ditetapkan (guru baharu, melapor diri 4 Januari 2027)'],
 };
 
 /* ---------- Carta organisasi (imej dalam assets/carta) ---------- */
@@ -112,10 +119,10 @@ const CARTA = [
   ['kurikulum', 'Carta Organisasi Kurikulum', 'Ketua panitia, penyelaras program, setiausaha dan penyelaras tahun', 'Rasmi 2027'],
   ['hem', 'Carta Organisasi Hal Ehwal Murid', 'Ketua dan guru setiap unit HEM', 'Rasmi 2027'],
   ['kokurikulum', 'Carta Organisasi Kokurikulum', 'Badan beruniform, kelab dan persatuan, sukan dan permainan', 'Rasmi 2027'],
-  ['fungsi', 'Carta Fungsi', 'Pembahagian fungsi mengikut pentadbir', 'Buku Pengurusan m/s 42'],
-  ['fungsi-koko', 'Carta Fungsi Kokurikulum', 'Jawatankuasa unit kokurikulum', 'Buku Pengurusan m/s 110'],
-  ['mysg-1', 'Carta Pelaksana Komponen MySG (1)', 'Rujukan Malaysian School Governance', 'Buku Pengurusan m/s 66'],
-  ['mysg-2', 'Carta Pelaksana Komponen MySG (2)', 'Rujukan Malaysian School Governance', 'Buku Pengurusan m/s 67'],
+  ['fungsi', 'Carta Fungsi', 'Pembahagian fungsi mengikut pentadbir', 'Buku Pengurusan m/s 43'],
+  ['fungsi-koko', 'Carta Fungsi Kokurikulum', 'Jawatankuasa unit kokurikulum', 'Buku Pengurusan m/s 111'],
+  ['mysg-1', 'Carta Pelaksana Komponen MySG (1)', 'Rujukan Malaysian School Governance', 'Buku Pengurusan m/s 67'],
+  ['mysg-2', 'Carta Pelaksana Komponen MySG (2)', 'Rujukan Malaysian School Governance', 'Buku Pengurusan m/s 68'],
 ];
 
 /* ---------- Unit & folder Google Drive (dari Canva) ----------
@@ -304,7 +311,7 @@ const TOP10 = ['Buku Pengurusan Sekolah MySG', 'Takwim Sekolah', 'Jadual Guru Be
   'Minit Mesyuarat Pengurusan Sekolah', 'DELIMa Guru dan Murid', 'SSDM', 'Pendaftaran Perdana', 'Pengurusan SKPM SK@S', 'Cuti Peristiwa'];
 
 /* ---------- Statistik (2027: Buku Pengurusan; murid: Canva Sentral-Qu) ---------- */
-const STAT = { guru: 39, akp: 5, pentadbir: 5, kelas: 18, murid: 519, lelaki: 281, perempuan: 238, bukanWarga: 17, guruPagi: 22, guruPetang: 17 };
+const STAT = { guru: 42, akp: 5, pentadbir: 5, kelas: 18, murid: 519, lelaki: 281, perempuan: 238, bukanWarga: 17, guruPagi: 22, guruPetang: 17 };
 
 /* ---------- Takwim (data harian dalam takwim.js, dijana daripada Google Sheet ini) ---------- */
 const TAKWIM_SHEET = 'https://docs.google.com/spreadsheets/d/1qM_eL9WTjUGsJKdZMD9x1oPQUoftrEu19AO5YIcvNe0/edit?usp=sharing';

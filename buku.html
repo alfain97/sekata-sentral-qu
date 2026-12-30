@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ms_MY">
 <meta property="og:url" content="https://alfain97.github.io/sekata-sentral-qu/buku.html">
 <meta property="og:title" content="Buku Pengurusan SeKATA 2027 (digital)">
-<meta property="og:description" content="Baca Buku Pengurusan SK Kem Kabota Tawau 2027 dalam talian: 133 halaman, 9 bab, carian teks dan zum.">
+<meta property="og:description" content="Baca Buku Pengurusan SK Kem Kabota Tawau 2027 dalam talian: 134 halaman, 9 bab, carian teks dan zum.">
 <meta property="og:image" content="https://alfain97.github.io/sekata-sentral-qu/assets/og.jpg">
 <meta property="og:image:secure_url" content="https://alfain97.github.io/sekata-sentral-qu/assets/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Lencana rasmi Sekolah Kebangsaan Kem Kabota, Tawau">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Buku Pengurusan SeKATA 2027 (digital)">
-<meta name="twitter:description" content="Baca Buku Pengurusan SK Kem Kabota Tawau 2027 dalam talian: 133 halaman, 9 bab, carian teks dan zum.">
+<meta name="twitter:description" content="Baca Buku Pengurusan SK Kem Kabota Tawau 2027 dalam talian: 134 halaman, 9 bab, carian teks dan zum.">
 <meta name="twitter:image" content="https://alfain97.github.io/sekata-sentral-qu/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,8 +179,8 @@ mark{background:#f7c84355;color:#fff;border-radius:2px;padding:0 1px}
 
 <div class="bk">
   <button type="button" class="ib" id="k-p" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-  <input type="range" id="slider" min="1" max="133" value="1" aria-label="Pergi ke halaman">
-  <label class="ms"><span class="lbl">m/s</span><input id="ms" type="number" inputmode="numeric" min="1" max="133" value="1" aria-label="Nombor halaman"><span id="ms-j">/ 133</span></label>
+  <input type="range" id="slider" min="1" max="134" value="1" aria-label="Pergi ke halaman">
+  <label class="ms"><span class="lbl">m/s</span><input id="ms" type="number" inputmode="numeric" min="1" max="134" value="1" aria-label="Nombor halaman"><span id="ms-j">/ 134</span></label>
   <button type="button" class="ib" id="k-n" aria-label="Halaman seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
 </div>
 
@@ -202,7 +202,7 @@ mark{background:#f7c84355;color:#fff;border-radius:2px;padding:0 1px}
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="buku.js?v=6"></script>
+<script src="buku.js?v=7"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -292,7 +292,7 @@ function isiTeks() {
 const IDX = BUKU.hal.map(h => norm(h[0] + ' ' + h[1]));
 function cari() {
   const raw = $('#q').value.trim(), q = norm(raw);
-  if (q.length < 2) { $('#hasil').innerHTML = '<p class="nota">Taip sekurang-kurangnya dua huruf. Carian merangkumi semua 133 halaman: nama guru, jawatankuasa, tugas dan ketetapan.</p>'; return; }
+  if (q.length < 2) { $('#hasil').innerHTML = '<p class="nota">Taip sekurang-kurangnya dua huruf. Carian merangkumi semua 134 halaman: nama guru, jawatankuasa, tugas dan ketetapan.</p>'; return; }
   const w = q.split(/\s+/).filter(Boolean), out = [];
   IDX.forEach((t, i) => { if (w.every(x => t.includes(x))) out.push(i); });
   const ser = new RegExp('(' + w.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');

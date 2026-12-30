@@ -92,11 +92,12 @@ function renderUnits() {
   }).join('');
 }
 function renderWarga() {
+  const guru = STAF.filter(s => s.sidang.startsWith('Guru')).sort((a, b) => a.nama.localeCompare(b.nama, 'ms'));
   $('#warga').innerHTML = `<div class="unit-hd"><span class="bar" style="background:var(--gold)"></span><h2>Warga SeKATA 2027</h2>
     <div><p>${STAT.guru} guru, ${STAT.akp} anggota kumpulan pelaksana — satu hati, satu tekad, satu tanggungjawab. Pilih wajah untuk melihat tugas dan folder yang diterajui.</p></div></div>
     ${baris('Barisan pentadbir', STAF.slice(0, 5).map(kadStaf).join(''))}
-    ${baris('Guru', STAF.slice(5, 39).map(kadStaf).join(''), `${STAF.slice(5, 39).length} orang`)}
-    ${baris('Anggota kumpulan pelaksana', STAF.slice(39).map(kadStaf).join(''))}`;
+    ${baris('Guru', guru.map(kadStaf).join(''), `${guru.length} orang`)}
+    ${baris('Anggota kumpulan pelaksana', STAF.filter(s => s.sidang === 'AKP').map(kadStaf).join(''))}`;
 }
 function renderPeribadi() {
   const t = $('#terkini'), s = $('#senarai');
@@ -134,7 +135,7 @@ function renderBuku() {
       <div class="meta"><span class="hl">Baharu</span><span>${BUKU.hal.length} halaman</span><span>${bab} bab</span><span class="bx">MySG</span></div>
       <p>Rujukan rasmi pengurusan sekolah dalam bentuk digital: profil dan hala tuju, direktori staf, carta organisasi, jawatankuasa dan bidang tugas setiap unit, ketetapan pelaksanaan serta Indeks Siapa Buat Apa. Baca seperti buku sebenar, cari mana-mana nama atau tugas, dan zum setiap halaman.</p>
       <div class="btns"><a class="bt w" href="buku.html#m=1">${I.play}Baca sekarang</a>
-        ${s > 1 ? `<a class="bt g" href="buku.html#m=${s}">Sambung m/s ${s}</a>` : `<a class="bt g" href="buku.html#m=126">Indeks Siapa Buat Apa</a>`}</div></div></div>
+        ${s > 1 ? `<a class="bt g" href="buku.html#m=${s}">Sambung m/s ${s}</a>` : `<a class="bt g" href="buku.html#m=127">Indeks Siapa Buat Apa</a>`}</div></div></div>
     ${baris('Bab dalam buku', BUKU.bab.map(kadBab).join(''), 'Pilih bab untuk terus membaca')}`;
 }
 
