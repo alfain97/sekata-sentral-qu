@@ -1,6 +1,7 @@
 """Jana Buku Pengurusan digital untuk laman SeKATA Sentral-Qu.
 
 Guna:  python alat/jana_buku.py "..\\BUKU PENGURUSAN SeKATA 2027 LENGKAP.pdf"
+       (tambah nombor m/s di hujung, cth. 26 30 31, untuk menjana imej halaman itu sahaja)
 
 Hasil:
   assets/buku/NNN.webp     halaman penuh (lebar 1240 px)
@@ -72,7 +73,7 @@ def ayat(t):
     return t.replace('Mysg', 'MySG').replace('Sekata', 'SeKATA')
 
 
-def main(pdf):
+def main(pdf, hanya=()):
     d = pymupdf.open(stream=Path(pdf).read_bytes(), filetype="pdf")  # salinan memori: selamat jika fail diganti semasa berjalan
     out = AKAR / 'assets' / 'buku'
     (out / 't').mkdir(parents=True, exist_ok=True)
@@ -97,10 +98,11 @@ def main(pdf):
             dr.rectangle(box, fill=(244, 245, 247))
             if 'NO. FAIL' in teks and n >= 13:
                 dr.text((box[0] + 10, box[1] + 6), 'Tidak dipaparkan', fill=(150, 150, 160), font=f)
-        im.save(out / f'{n:03d}.webp', quality=80, method=6)
-        k = im.copy()
-        k.thumbnail((LEBAR_K, LEBAR_K * 2))
-        k.save(out / 't' / f'{n:03d}.webp', quality=72)
+        if not hanya or n in hanya:
+            im.save(out / f'{n:03d}.webp', quality=80, method=6)
+            k = im.copy()
+            k.thumbnail((LEBAR_K, LEBAR_K * 2))
+            k.save(out / 't' / f'{n:03d}.webp', quality=72)
         bersih = re.sub(r'JP\s*\(SB\)\s*\S*', '', teks)
         # buang juga nilai No. Fail berformat lain (cth. A-12345): semua perkataan bernombor di kanan label
         for r in p.search_for('NO. FAIL JABATAN'):
@@ -117,4 +119,4 @@ def main(pdf):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else str(AKAR.parent / 'BUKU PENGURUSAN SeKATA 2027 LENGKAP.pdf'))
+    main(sys.argv[1] if len(sys.argv) > 1 else str(AKAR.parent / 'BUKU PENGURUSAN SeKATA 2027 LENGKAP.pdf'), {int(x) for x in sys.argv[2:]})
