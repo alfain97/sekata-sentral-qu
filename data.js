@@ -56,7 +56,7 @@ const STAF = [
   ["Nur'Aisyah binti Zainal", 'Pembantu Pengurusan Murid (Prasekolah)', 'AKP'],
   // guru baharu 2027: ditambah di hujung supaya no. staf dan gambar sedia ada tidak berubah
   ["Ahmad Rifa'i bin Syamsuddin", 'Penyelaras Unit ICT · Penyelaras DELIMa (Petang)', 'Guru Baharu'],
-  ['Hafizah Puspa binti Mohd Jubaidi', 'Perancang Strategik Sekolah', 'Guru Baharu'],
+  ['Hafizah Puspa binti Mohd Jubaidi', 'Perancang Strategik Sekolah', 'Guru Pagi'],
   ['Salim bin Yuci', 'Penyelaras Inovasi', 'Guru Baharu'],
 ].map(([nama, jawatan, sidang], i) => ({ n: i + 1, nama, jawatan, sidang, foto: `assets/staf/${String(i + 1).padStart(2, '0')}.webp` }));
 
@@ -82,7 +82,7 @@ const TUGAS = {
   17: ['Ketua Penasihat Kelab Rukun Negara', 'Guru Data', 'Pegawai Aset'],
   18: ['Ketua Unit Keselamatan', 'Guru Kelas 4 UKM', 'Timbalan Setiausaha Sukan', 'Penyelaras SEGAK', 'Penyelaras DELIMa (Pagi)'],
   19: ['Ketua Unit Kesihatan', 'Setiausaha Sukan', 'Ketua Jurulatih Silat'],
-  20: ['Guru Kelas 6 UKM', 'Penyelaras PKL', 'Setiausaha Sekolah', 'Penyelaras SKPM SK@S'],
+  20: ['Penyelaras PKL', 'Setiausaha Sekolah', 'Penyelaras SKPM SK@S'],
   21: ['Ketua Unit Maklumat Murid / APDM', 'KP Bahasa Melayu', 'Ketua Bilik Guru'],
   22: ['Ketua Unit PPDa', 'Ketua Penasihat Kelab Kesenian & Kebudayaan', 'Penyelaras Perpustakaan dan Media'],
   23: ['Ketua Unit SPBT', 'Guru Kelas 4 UPM', 'Ketua Penasihat TKRS'],
@@ -108,7 +108,7 @@ const TUGAS = {
   43: ['Fail dan fotostat', 'Pendaftaran Murid Tahun 1', 'P.A Sistem'],
   44: ['Pembantu Pengurusan Murid Prasekolah', 'Pendaftaran Prasekolah'],
   45: ['Penyelaras Unit ICT', 'Penyelaras DELIMa (Petang)'],
-  46: ['Perancang Strategik Sekolah', 'Dokumentasi Sekolah'],
+  46: ['Guru Kelas 6 UKM', 'Perancang Strategik Sekolah', 'Dokumentasi Sekolah'],
   47: ['Penyelaras Inovasi', 'Admin Muka Buku Sekolah'],
 };
 
@@ -311,7 +311,7 @@ const TOP10 = ['Buku Pengurusan Sekolah MySG', 'Takwim Sekolah', 'Jadual Guru Be
   'Minit Mesyuarat Pengurusan Sekolah', 'DELIMa Guru dan Murid', 'SSDM', 'Pendaftaran Perdana', 'Pengurusan SKPM SK@S', 'Cuti Peristiwa'];
 
 /* ---------- Statistik (2027: Buku Pengurusan; murid: Canva Sentral-Qu) ---------- */
-const STAT = { guru: 42, akp: 5, pentadbir: 5, kelas: 18, murid: 519, lelaki: 281, perempuan: 238, bukanWarga: 17, guruPagi: 22, guruPetang: 17 };
+const STAT = { guru: 42, akp: 5, pentadbir: 5, kelas: 18, murid: 519, lelaki: 281, perempuan: 238, bukanWarga: 17, guruPagi: 23, guruPetang: 17 };
 
 /* ---------- Takwim (data harian dalam takwim.js, dijana daripada Google Sheet ini) ---------- */
 const TAKWIM_SHEET = 'https://docs.google.com/spreadsheets/d/1qM_eL9WTjUGsJKdZMD9x1oPQUoftrEu19AO5YIcvNe0/edit?usp=sharing';
