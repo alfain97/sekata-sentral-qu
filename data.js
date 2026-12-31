@@ -1,5 +1,5 @@
 /* =========================================================
-   SeKATA Sentral-Qu — DATA LAMAN
+   SeKATA-Qu — DATA LAMAN
    Kemas kini fail ini sahaja untuk menukar pautan, staf atau
    statistik. Sumber: Canva "SeKATA Sentral-Qu" + Buku Pengurusan
    SeKATA 2027.
@@ -55,12 +55,12 @@ const STAF = [
   ['Muhammad Nazir bin Samsudin', 'Pembantu Tadbir (Fail, Pendaftaran Murid)', 'AKP'],
   ["Nur'Aisyah binti Zainal", 'Pembantu Pengurusan Murid (Prasekolah)', 'AKP'],
   // guru baharu 2027: ditambah di hujung supaya no. staf dan gambar sedia ada tidak berubah
-  ["Ahmad Rifa'i bin Syamsuddin", 'Guru Akademik', 'Guru Baharu'],
-  ['Hafizah Puspa binti Mohd Jubaidi', 'Guru Akademik', 'Guru Baharu'],
-  ['Salim bin Yuci', 'Guru Akademik', 'Guru Baharu'],
+  ["Ahmad Rifa'i bin Syamsuddin", 'Penyelaras Unit ICT · Penyelaras DELIMa (Petang)', 'Guru Baharu'],
+  ['Hafizah Puspa binti Mohd Jubaidi', 'Perancang Strategik Sekolah', 'Guru Baharu'],
+  ['Salim bin Yuci', 'Penyelaras Inovasi', 'Guru Baharu'],
 ].map(([nama, jawatan, sidang], i) => ({ n: i + 1, nama, jawatan, sidang, foto: `assets/staf/${String(i + 1).padStart(2, '0')}.webp` }));
 
-/* ---------- Tugas 2027 setiap warga (SeKATA AgihTugas 20 Dis 2026 + Carta Organisasi 2027) ----------
+/* ---------- Tugas 2027 setiap warga (SeKATA AgihTugas 20 Dis 2026 + JK Pengurusan dan Pentadbiran 31 Dis 2026 + Carta Organisasi 2027) ----------
    no. staf -> senarai tugas */
 const TUGAS = {
   1: ['Pengerusi semua jawatankuasa sekolah'],
@@ -71,31 +71,31 @@ const TUGAS = {
   6: ['Ketua Penasihat Pengakap', 'Penyelaras 1M1S', 'Penyelaras BMI Tahap 1', 'Penyelaras Pembangunan'],
   7: ['Penyelaras Tahun 6', 'Guru Kelas 6 UPM', 'KP Pendidikan Islam'],
   8: ['Ketua Unit Disiplin', 'Ketua Penasihat Pickleball', 'KP Reka Bentuk dan Teknologi'],
-  9: ['Guru Kelas 2 UPM', 'Penyelaras PBS / PBD'],
+  9: ['Guru Kelas 2 UPM', 'Penyelaras PBS / PBD', 'Bendahari PIBG'],
   10: ['Penyelaras PAJSK', 'KP Pendidikan Jasmani dan Kesihatan', 'Penyelaras Unit ICT', 'Pengurus P.A Sistem Sekolah'],
-  11: ['Ketua Penasihat BSMM', 'KP Bahasa Inggeris', 'Bendahari PIBG'],
-  12: ['Penyelaras Unit Beruniform', 'Penyelaras IPPK dan BMI Prasekolah', 'Penyelaras Prasekolah', 'Admin TikTok Sekolah'],
+  11: ['Ketua Penasihat BSMM', 'KP Bahasa Inggeris'],
+  12: ['Penyelaras Unit Beruniform', 'Penyelaras IPPK dan BMI Prasekolah', 'Penyelaras Prasekolah', 'Admin Tik Tok Sekolah'],
   13: ['Setiausaha Kokurikulum', 'KP Pendidikan Moral', 'Penyelaras HIP', 'Penyelaras Peningkatan Profesionalisme Guru', 'Guru Disiplin'],
   14: ['Guru (opsyen MT/PJ)'],
   15: ['Ketua Unit Prasekolah (HEM)', 'Ketua Penasihat Kriket', 'Penyelaras SMPK dan SKPK Prasekolah', 'Guru Perhubungan Luar'],
   16: ['Ketua Unit Bimbingan dan Kaunseling', 'Ketua Penasihat Kelab Kerjaya', 'Penyelaras PAK21', 'Penyelaras Aktiviti Pembukaan Semula Sekolah'],
   17: ['Ketua Penasihat Kelab Rukun Negara', 'Guru Data', 'Pegawai Aset'],
-  18: ['Ketua Unit Keselamatan', 'Guru Kelas 4 UKM', 'Timbalan Setiausaha Sukan', 'Penyelaras SEGAK', 'Penyelaras DELIMa'],
+  18: ['Ketua Unit Keselamatan', 'Guru Kelas 4 UKM', 'Timbalan Setiausaha Sukan', 'Penyelaras SEGAK', 'Penyelaras DELIMa (Pagi)'],
   19: ['Ketua Unit Kesihatan', 'Setiausaha Sukan', 'Ketua Jurulatih Silat'],
-  20: ['Guru Kelas 6 UKM', 'Penyelaras PKL', 'Setiausaha Sekolah', 'Penyelaras SKPM SK@S', 'Penyelaras Inovasi'],
+  20: ['Guru Kelas 6 UKM', 'Penyelaras PKL', 'Setiausaha Sekolah', 'Penyelaras SKPM SK@S'],
   21: ['Ketua Unit Maklumat Murid / APDM', 'KP Bahasa Melayu', 'Ketua Bilik Guru'],
   22: ['Ketua Unit PPDa', 'Ketua Penasihat Kelab Kesenian & Kebudayaan', 'Penyelaras Perpustakaan dan Media'],
   23: ['Ketua Unit SPBT', 'Guru Kelas 4 UPM', 'Ketua Penasihat TKRS'],
-  24: ['Ketua Unit KWAPM', 'Guru Kelas 1 UKM', 'Penyelaras Pusat Sumber (Petang)', 'Penyelaras PLaN', 'Admin Facebook Sekolah', 'Penyelaras Perpaduan'],
-  25: ['Setiausaha HEM', 'Guru Kelas 1 UPM', 'Ketua Penasihat Kelab Bahasa Inggeris', 'Penyelaras SPLKPM'],
+  24: ['Ketua Unit KWAPM', 'Guru Kelas 1 UKM', 'Penyelaras Pusat Sumber (Petang)', 'Penyelaras PLaN', 'Penyelaras Perpaduan'],
+  25: ['Setiausaha HEM', 'Guru Kelas 1 UPM', 'Ketua Penasihat Kelab Bahasa Inggeris', 'Penyelaras PPK'],
   26: ['Penyelaras Tahun 3', 'Guru Kelas 3 UPM', 'Timbalan Setiausaha Kokurikulum', 'Penyelaras Sukan dan Permainan', 'Penolong Setiausaha Kurikulum', 'Dokumentasi Sekolah'],
-  27: ['Ketua Unit RMT', 'Ketua Penasihat Kelab Doktor Muda', 'KP Matematik', 'Juru Audit Dalaman', 'Admin Facebook Sekolah'],
-  28: ['Guru Kelas 2 UKM', 'Ketua Penasihat Pandu Puteri Tunas', 'Penolong Setiausaha Sekolah', 'Penyelaras Surau', 'Admin TikTok Sekolah'],
+  27: ['Ketua Unit RMT', 'Ketua Penasihat Kelab Doktor Muda', 'KP Matematik', 'Juru Audit Dalaman', 'Admin Muka Buku Sekolah'],
+  28: ['Guru Kelas 2 UKM', 'Ketua Penasihat Pandu Puteri Tunas', 'Penolong Setiausaha Sekolah', 'Penyelaras Surau', 'Admin Tik Tok Sekolah'],
   29: ['Ketua Unit Susu RMT', 'Penyelaras Tahun 1', 'Guru Kelas 1 UMS', 'KP Pendidikan Seni Visual', 'Penyelaras Transisi'],
   30: ['Ketua Unit Bantuan Alat Tulis / Pakaian', 'Guru Kelas 6 UMS', 'Ketua Jurulatih Bola Sepak', 'Setiausaha PIBG'],
   31: ['Ketua Unit Kebersihan dan Keceriaan', 'Penyelaras Pemulihan'],
   32: ['Penyelaras Tahun 4', 'Guru Kelas 4 UMS', 'Ketua Jurulatih Bola Jaring'],
-  33: ['Guru Kelas 5 UKM', 'Setiausaha Dialog Prestasi', 'KP Sejarah', 'Perancang Strategik Sekolah'],
+  33: ['Guru Kelas 5 UKM', 'Setiausaha Dialog Prestasi', 'KP Sejarah'],
   34: ['Penyelaras Tahun 2', 'Guru Kelas 2 UMS', 'Ketua Penasihat Kelab Bahasa Melayu', 'KP Pendidikan Muzik', 'Penyelaras Intervensi'],
   35: ['Guru Kelas 5 UPM', 'Setiausaha Kurikulum', 'Setiausaha Pentaksiran dan Peperiksaan', 'Penyelaras Jadual Waktu'],
   36: ['Ketua Unit Kantin', 'Guru Kelas 3 UMS', 'Ketua Penasihat PPIM', 'Penyelaras PLC', 'Penyelaras KBAT'],
@@ -107,9 +107,9 @@ const TUGAS = {
   42: ['Pembantu Pengurusan Murid Prasekolah', 'Pendaftaran Prasekolah'],
   43: ['Fail dan fotostat', 'Pendaftaran Murid Tahun 1', 'P.A Sistem'],
   44: ['Pembantu Pengurusan Murid Prasekolah', 'Pendaftaran Prasekolah'],
-  45: ['Tugas belum ditetapkan (guru baharu, melapor diri 4 Januari 2027)'],
-  46: ['Tugas belum ditetapkan (guru baharu, melapor diri 4 Januari 2027)'],
-  47: ['Tugas belum ditetapkan (guru baharu, melapor diri 4 Januari 2027)'],
+  45: ['Penyelaras Unit ICT', 'Penyelaras DELIMa (Petang)'],
+  46: ['Perancang Strategik Sekolah', 'Dokumentasi Sekolah'],
+  47: ['Penyelaras Inovasi', 'Admin Muka Buku Sekolah'],
 };
 
 /* ---------- Carta organisasi (imej dalam assets/carta) ---------- */
@@ -146,10 +146,10 @@ const UNIT = [
         ['Penyelaras Pembukaan Sekolah', '1BF_6tzJDDrcQxhClmfxr_AOp1sxS8gcd', 16],
         ['Pengurusan Dewan Datuk Nizam', '1gGNxAVwEHXcSBF8ZuBDv8vh3tv8B_QfA', 37],
         ['Dokumentasi Sekolah', '1D0JxvAbAvLbR6sc1vtHDqG9G2QmwhGai', 26],
-        ['Inovasi / TS25', '10AuaAbk_hHHEu8OC6RuLCStOZlajLch0', 20],
+        ['Inovasi / TS25', '10AuaAbk_hHHEu8OC6RuLCStOZlajLch0', 47],
         ['Pengurusan ICT', '1ekhlL0OeTDF9e7Rbm2jbexk695E1yHDt', 10],
         ['Perhubungan Luar', '19V54fO3w39-qOvbNRJUZ-iS5UCuLniWQ', 15],
-        ['Perancang Strategik', '1Aa4D-uD0vFt6YUEYZpwsdIE9rPggt7Dd', 33],
+        ['Perancang Strategik', '1Aa4D-uD0vFt6YUEYZpwsdIE9rPggt7Dd', 46],
         ['Pengurusan Surau', '1uKdQkB8hM1Ma4e1CcHRM_sBNzcsyr2YH', 28],
       ]},
       { tajuk: 'Pengurusan Maklumat Sekolah', item: [
@@ -167,7 +167,7 @@ const UNIT = [
       { tajuk: 'Pengurusan Sumber Manusia', item: [
         ['Pengurusan Gaji, HRMIS, e-Pangkat', '1s12JCGkxBhaL1zb_9nw4dPWrv1RrTu6U', 41],
         ['Program Peningkatan Profesionalisme Guru', '1LhhIqDz8BT6nqXOMuNf6U6dvE1l3iyxC', 13],
-        ['Pengurusan PPK', '1EsUuI3uOMePrf0ufzbbSgn3XthbUDodR'],
+        ['Pengurusan PPK', '1EsUuI3uOMePrf0ufzbbSgn3XthbUDodR', 25],
       ]},
     ],
   },
