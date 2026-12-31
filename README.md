@@ -1,4 +1,4 @@
-# SeKATA Sentral-Qu
+# SeKATA-Qu
 
 Portal sehenti Sekolah Kebangsaan Kem Kabota, Tawau (XBA3020), sesi 2027.
 

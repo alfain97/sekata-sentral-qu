@@ -1,4 +1,4 @@
-"""Jana Buku Pengurusan digital untuk laman SeKATA Sentral-Qu.
+"""Jana Buku Pengurusan digital untuk laman SeKATA-Qu.
 
 Guna:  python alat/jana_buku.py "..\\BUKU PENGURUSAN SeKATA 2027 LENGKAP.pdf"
        (tambah nombor m/s di hujung, cth. 26 30 31, untuk menjana imej halaman itu sahaja)
