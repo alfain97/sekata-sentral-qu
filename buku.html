@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&text=eu&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0e;--bg2:#141419;--bg3:#1d1d24;--ink:#f4f4f6;--mut:#a9a9b4;--red:#e3262f;--gold:#f7c843;
   --disp:'Bebas Neue',Impact,'Arial Narrow',sans-serif;--hd:60px;--ft:62px;--side:320px}
@@ -52,6 +53,8 @@ button{cursor:pointer;border:0;background:none}
 .back:hover{background:#ffffff10}
 .back svg{width:18px;height:18px;color:var(--mut)}
 .back img{height:34px;width:auto}
+/* Bebas Neue tiada huruf kecil: 'e' dan 'u' dalam SeKATA-Qu diambil daripada Oswald */
+.hk{font:500 .84em/0 Oswald,'Arial Narrow',sans-serif}
 .back b{font:400 24px/1 var(--disp);color:var(--red);letter-spacing:.03em}
 .tt{flex:1;display:grid;line-height:1.2;overflow:hidden}
 .tt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -154,7 +157,7 @@ mark{background:#f7c84355;color:#fff;border-radius:2px;padding:0 1px}
 <header class="bh">
   <a class="back" href="./" aria-label="Kembali ke SeKATA-Qu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-    <img src="assets/logo.png" alt=""><b>SeKATA-Qu</b></a>
+    <img src="assets/logo.png" alt=""><b>S<i class="hk">e</i>KATA-Q<i class="hk">u</i></b></a>
   <div class="tt"><b>Buku Pengurusan SeKATA 2027</b><span id="t-bab" aria-live="polite"></span></div>
   <div class="act">
     <button type="button" class="ib" id="b-isi" aria-expanded="false" aria-controls="isi" aria-label="Kandungan buku">

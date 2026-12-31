@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&text=eu&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0e;--bg2:#141419;--bg3:#1d1d24;--ink:#f4f4f6;--mut:#a9a9b4;--red:#e3262f;--gold:#f7c843;--blue:#2563eb;
   --g:max(4vw,16px,env(safe-area-inset-left,0px));--disp:'Bebas Neue',Impact,'Arial Narrow',sans-serif;--card:clamp(158px,18.5vw,268px)}
@@ -64,6 +65,8 @@ h1,h2,h3{margin:0;font-weight:400;font-family:var(--disp);letter-spacing:.02em;l
 #profil .lewat{margin-top:36px;border:1px solid #555;color:var(--mut);padding:10px 22px;letter-spacing:.08em;font-size:14px}
 #profil .lewat:hover{color:var(--ink);border-color:var(--ink)}
 
+/* Bebas Neue tiada huruf kecil: 'e' dan 'u' dalam SeKATA-Qu diambil daripada Oswald */
+.hk{font:500 .84em/0 Oswald,'Arial Narrow',sans-serif}
 /* ---------- navigasi ---------- */
 header{position:fixed;inset:0 0 auto;z-index:90;display:flex;align-items:center;gap:clamp(12px,2.4vw,36px);padding:12px var(--g);background:linear-gradient(#000c,#0000);transition:background .3s}
 header.solid{background:#0b0b0ef2;box-shadow:0 1px 0 #ffffff14}
@@ -480,11 +483,11 @@ dialog[open]{animation:pop .25s ease}
 <body>
 <a class="skip" href="#utama">Langkau ke kandungan</a>
 
-<div id="intro" aria-hidden="true"><div class="lg"><img src="assets/logo.png" alt=""><b>SeKATA-Qu</b></div></div>
+<div id="intro" aria-hidden="true"><div class="lg"><img src="assets/logo.png" alt=""><b>S<i class="hk">e</i>KATA-Q<i class="hk">u</i></b></div></div>
 
 <div id="profil" role="dialog" aria-modal="true" aria-labelledby="pf-h">
   <div>
-    <h1 id="pf-h">Siapa yang melayari SeKATA?</h1>
+    <h1 id="pf-h">Siapa yang melayari S<i class="hk">e</i>KATA?</h1>
     <p>Pilih profil supaya kandungan paling berkaitan dipaparkan dahulu.</p>
     <div class="profs" id="profs"></div>
     <button class="lewat" id="lewat" type="button">TERUS KE LAMAN</button>
@@ -494,7 +497,7 @@ dialog[open]{animation:pop .25s ease}
 <header id="hd">
   <a class="brand" href="#utama" aria-label="SeKATA-Qu, laman utama">
     <img src="assets/logo.png" alt="">
-    <span><b>SeKATA-Qu</b><small>SK KEM KABOTA</small></span>
+    <span><b>S<i class="hk">e</i>KATA-Q<i class="hk">u</i></b><small>SK KEM KABOTA</small></span>
   </a>
   <nav class="menu" aria-label="Menu utama">
     <a href="#utama" class="on">Laman Utama</a>
@@ -521,8 +524,8 @@ dialog[open]{animation:pop .25s ease}
   <img class="pp" id="h-pp" alt="" hidden>
   <div class="mati" id="mati"></div>
   <div class="tx" id="h-tx" aria-live="polite">
-    <span class="tag"><img src="assets/logo.png" alt=""> <em>SIRI</em> SEKATA · EDISI 2027</span>
-    <h1>SeKATA-Qu</h1>
+    <span class="tag"><img src="assets/logo.png" alt=""> <em>SIRI</em> SeKATA · EDISI 2027</span>
+    <h1>S<i class="hk">e</i>KATA-Q<i class="hk">u</i></h1>
     <div class="meta"><span class="hl">Portal sehenti</span><span>2027</span><span class="bx">C.E.K.A.P</span><span>42 guru · 5 AKP</span></div>
     <p>Sekolah Kebangsaan Kem Kabota melangkah gagah berteraskan moto SeKATA C.E.K.A.P: Pandang ke Hadapan, Cipta Kejayaan.</p>
   </div>
@@ -541,7 +544,7 @@ dialog[open]{animation:pop .25s ease}
 
   <section class="band" id="kenali" aria-labelledby="kn-h">
     <div class="in">
-      <h2 id="kn-h">Kenali SeKATA</h2>
+      <h2 id="kn-h">Kenali S<i class="hk">e</i>KATA</h2>
       <p class="lead">Sekolah rendah di Kem Kabota, Tawau sejak 5 Januari 1973 — prasekolah hingga Tahun 6, sesi pagi dan petang, di bawah PPD Tawau, JPN Sabah.</p>
       <div class="vm">
         <div><small>VISI</small><p>Pendidikan berkualiti, insan terdidik, negara sejahtera.</p></div>
@@ -663,6 +666,6 @@ dialog[open]{animation:pop .25s ease}
 <script src="buku.js?v=12"></script>
 <script src="takwim.js?v=11"></script>
 <script src="bertugas.js?v=2"></script>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

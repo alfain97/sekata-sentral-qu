@@ -2,6 +2,8 @@
 /* ================= utiliti ================= */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+// Fon tajuk (Bebas Neue) tiada huruf kecil; .hk memaparkan 'e' dan 'u' kecil dalam SeKATA-Qu
+const sk = v => esc(v).replace(/SeKATA(-Qu)?/g, (_, q) => 'S<i class="hk">e</i>KATA' + (q ? '-Q<i class="hk">u</i>' : ''));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -51,7 +53,7 @@ function kad(it) {
   <a href="${esc(it.url)}" target="_blank" rel="noopener" data-open="${it.id}" aria-label="${esc(it.t)}, ${esc(it.us)}. Buka folder Google Drive dalam tab baharu">
     <img class="bd" src="assets/logo.png" alt=""><span class="k">${esc(it.us)}</span>
     ${s ? `<img class="po" src="${s.foto}" alt="" loading="lazy">` : ''}
-    <span class="t">${esc(it.t)}</span></a>
+    <span class="t">${sk(it.t)}</span></a>
   <div class="ac">
     <button type="button" data-fav="${it.id}" aria-pressed="${on}" aria-label="${on ? 'Buang' : 'Tambah'} ${esc(it.t)} ${on ? 'daripada' : 'ke'} Senarai Saya">${on ? I.tick : I.plus}</button>
     <button type="button" data-info="${it.id}" aria-label="Maklumat lanjut: ${esc(it.t)}">${I.down}</button>
@@ -61,7 +63,7 @@ const kadStaf = s => `<button type="button" class="st" data-staf="${s.n}" aria-l
   <img src="${s.foto}" alt="" loading="lazy" width="150" height="150"><b>${esc(s.nama)}</b><small>${esc(s.jawatan)}</small></button>`;
 
 function baris(tajuk, isi, sub = '') {
-  return `<div class="row"><h3>${esc(tajuk)}${sub ? ` <small>${esc(sub)}</small>` : ''}</h3>
+  return `<div class="row"><h3>${sk(tajuk)}${sub ? ` <small>${esc(sub)}</small>` : ''}</h3>
     <button type="button" class="arr l" aria-label="Tatal ke kiri: ${esc(tajuk)}" hidden>${I.l}</button>
     <div class="trk">${isi}</div>
     <button type="button" class="arr r" aria-label="Tatal ke kanan: ${esc(tajuk)}">${I.r}</button></div>`;
@@ -74,7 +76,7 @@ function renderTop() {
   $('#top').innerHTML = baris('10 teratas di SeKATA', isi, 'Folder paling kerap dirujuk');
 }
 function renderPantas() {
-  const isi = PANTAS.map(([t, u, d]) => `<a class="pq" href="${esc(u)}" target="_blank" rel="noopener">${I.out}<span><b>${esc(t)}</b><br><small>${esc(d)}</small></span></a>`).join('');
+  const isi = PANTAS.map(([t, u, d]) => `<a class="pq" href="${esc(u)}" target="_blank" rel="noopener">${I.out}<span><b>${sk(t)}</b><br><small>${esc(d)}</small></span></a>`).join('');
   $('#pantas').innerHTML = baris('Aplikasi & pautan pantas', isi);
   $('#sosial').innerHTML = PANTAS.slice(3).map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
 }
@@ -93,7 +95,7 @@ function renderUnits() {
 }
 function renderWarga() {
   const guru = STAF.filter(s => s.sidang.startsWith('Guru')).sort((a, b) => a.nama.localeCompare(b.nama, 'ms'));
-  $('#warga').innerHTML = `<div class="unit-hd"><span class="bar" style="background:var(--gold)"></span><h2>Warga SeKATA 2027</h2>
+  $('#warga').innerHTML = `<div class="unit-hd"><span class="bar" style="background:var(--gold)"></span><h2>${sk('Warga SeKATA 2027')}</h2>
     <div><p>${STAT.guru} guru, ${STAT.akp} anggota kumpulan pelaksana — satu hati, satu tekad, satu tanggungjawab. Pilih wajah untuk melihat tugas dan folder yang diterajui.</p></div></div>
     ${baris('Barisan pentadbir', STAF.slice(0, 5).map(kadStaf).join(''))}
     ${baris('Guru', guru.map(kadStaf).join(''), `${guru.length} orang`)}
@@ -131,7 +133,7 @@ function renderBuku() {
   $('#buku').innerHTML = `<div class="bkh">
     <a class="kulit" href="buku.html#m=1" aria-label="Buka Buku Pengurusan SeKATA 2027 dari kulit"><img src="assets/buku/001.webp" alt="Kulit Buku Pengurusan SeKATA 2027" loading="lazy" width="1240" height="1754"></a>
     <div class="tx"><span class="tag"><img src="assets/logo.png" alt=""> <em>EDISI</em> DIGITAL 2027</span>
-      <h2 id="h-buku">Buku Pengurusan SeKATA 2027</h2>
+      <h2 id="h-buku">${sk('Buku Pengurusan SeKATA 2027')}</h2>
       <div class="meta"><span class="hl">Baharu</span><span>${BUKU.hal.length} halaman</span><span>${bab} bab</span><span class="bx">MySG</span></div>
       <p>Rujukan rasmi pengurusan sekolah dalam bentuk digital: profil dan hala tuju, direktori staf, carta organisasi, jawatankuasa dan bidang tugas setiap unit, ketetapan pelaksanaan serta Indeks Siapa Buat Apa. Baca seperti buku sebenar, cari mana-mana nama atau tugas, dan zum setiap halaman.</p>
       <div class="btns"><a class="bt w" href="buku.html#m=1">${I.play}Baca sekarang</a>
@@ -409,11 +411,11 @@ function renderBertugas() {
 
 /* ================= hero karusel ================= */
 const HERO = [
-  { tag: 'SIRI SEKATA · EDISI 2027', h: 'SeKATA-Qu', bg: 'url(assets/warga2027.jpg)',
+  { tag: 'SIRI SeKATA · EDISI 2027', h: 'SeKATA-Qu', bg: 'url(assets/warga2027.jpg)',
     meta: ['Portal sehenti', '2027', 'C.E.K.A.P', `${STAT.guru} guru · ${STAT.akp} AKP`],
     p: 'Sekolah Kebangsaan Kem Kabota melangkah gagah berteraskan moto SeKATA C.E.K.A.P: Pandang ke Hadapan, Cipta Kejayaan — membina generasi berilmu, berdisiplin dan berakhlak mulia.',
     b1: ['Teroka', '#top'], b2: ['Kenali SeKATA', '#kenali'] },
-  ...UNIT.map(u => ({ tag: 'UNIT · SEKATA 2027', h: u.nama, unit: u,
+  ...UNIT.map(u => ({ tag: 'UNIT · SeKATA 2027', h: u.nama, unit: u,
     bg: `radial-gradient(circle at 78% 40%, ${u.warna[0]}cc, transparent 55%), linear-gradient(120deg, #0b0b0e 30%, ${u.warna[1]})`,
     pp: staf(u.ketua).foto, meta: [`${ITEMS.filter(i => i.uid === u.id).length} folder`, `${u.baris.length} kategori`, PENDEK[u.id], `Peneraju: ${staf(u.ketua).nama}`],
     p: u.intro, b1: ['Buka unit', '#' + u.id], b2: ['Peneraju', 'staf:' + u.ketua] })),
@@ -434,7 +436,7 @@ function hero(i) {
   $('#h-bg').style.backgroundImage = h.bg;
   if (h.pp) { pp.src = h.pp; pp.hidden = false; } else pp.hidden = true;
   $('#h-tx').innerHTML = `<span class="tag"><img src="assets/logo.png" alt=""> <em>${esc(h.tag.split(' ')[0])}</em> ${esc(h.tag.split(' ').slice(1).join(' '))}</span>
-    <h1>${esc(h.h)}</h1>
+    <h1>${sk(h.h)}</h1>
     <div class="meta">${h.meta.map((m, k) => `<span class="${k === 0 ? 'hl' : k === 2 ? 'bx' : ''}">${esc(m)}</span>`).join('')}</div>
     <p>${esc(h.p)}</p><div class="btns">${heroBtn(h.b1, 1)}${heroBtn(h.b2, 0)}</div>`;
   [...$('#dots').children].forEach((d, k) => d.setAttribute('aria-current', k === hi));
@@ -466,7 +468,7 @@ function modalItem(id) {
   const it = BY[id]; if (!it) return;
   const s = it.p ? staf(it.p) : null, on = fav.includes(id);
   const lain = ITEMS.filter(i => i.baris === it.baris && i.uid === it.uid && i.id !== id);
-  bukaModal(`<div class="mb" style="--c1:${it.c1};--c2:${it.c2}">${s ? `<img class="po" src="${s.foto}" alt="">` : ''}<h2>${esc(it.t)}</h2></div>
+  bukaModal(`<div class="mb" style="--c1:${it.c1};--c2:${it.c2}">${s ? `<img class="po" src="${s.foto}" alt="">` : ''}<h2>${sk(it.t)}</h2></div>
   <div class="mc">
     <div class="btns"><a class="bt w" href="${esc(it.url)}" target="_blank" rel="noopener" data-open="${id}">${I.play}Buka folder Drive</a>
       <button type="button" class="ib o" data-fav="${id}" aria-pressed="${on}" aria-label="${on ? 'Buang daripada' : 'Tambah ke'} Senarai Saya">${on ? I.tick : I.plus}</button>
