@@ -55,9 +55,9 @@ const STAF = [
   ['Muhammad Nazir bin Samsudin', 'Pembantu Tadbir (Fail, Pendaftaran Murid)', 'AKP'],
   ["Nur'Aisyah binti Zainal", 'Pembantu Pengurusan Murid (Prasekolah)', 'AKP'],
   // guru baharu 2027: ditambah di hujung supaya no. staf dan gambar sedia ada tidak berubah
-  ["Ahmad Rifa'i bin Syamsuddin", 'Penyelaras Unit ICT · Penyelaras DELIMa (Petang)', 'Guru Baharu'],
+  ["Ahmad Rifa'i bin Syamsuddin", 'Penyelaras Unit ICT · Penyelaras DELIMa (Petang)', 'Guru Petang'],
   ['Hafizah Puspa binti Mohd Jubaidi', 'Perancang Strategik Sekolah', 'Guru Pagi'],
-  ['Salim bin Yuci', 'Penyelaras Inovasi', 'Guru Baharu'],
+  ['Salim bin Yuci', 'Penyelaras Inovasi', 'Guru Petang'],
 ].map(([nama, jawatan, sidang], i) => ({ n: i + 1, nama, jawatan, sidang, foto: `assets/staf/${String(i + 1).padStart(2, '0')}.webp` }));
 
 /* ---------- Tugas 2027 setiap warga (SeKATA AgihTugas 20 Dis 2026 + JK Pengurusan dan Pentadbiran 31 Dis 2026 + Carta Organisasi 2027) ----------
@@ -311,7 +311,7 @@ const TOP10 = ['Buku Pengurusan Sekolah MySG', 'Takwim Sekolah', 'Jadual Guru Be
   'Minit Mesyuarat Pengurusan Sekolah', 'DELIMa Guru dan Murid', 'SSDM', 'Pendaftaran Perdana', 'Pengurusan SKPM SK@S', 'Cuti Peristiwa'];
 
 /* ---------- Statistik (2027: Buku Pengurusan; murid: Canva Sentral-Qu) ---------- */
-const STAT = { guru: 42, akp: 5, pentadbir: 5, kelas: 18, murid: 519, lelaki: 281, perempuan: 238, bukanWarga: 17, guruPagi: 23, guruPetang: 17 };
+const STAT = { guru: 42, akp: 5, pentadbir: 5, kelas: 18, murid: 519, lelaki: 281, perempuan: 238, bukanWarga: 17, guruPagi: 23, guruPetang: 19 };
 
 /* ---------- Takwim (data harian dalam takwim.js, dijana daripada Google Sheet ini) ---------- */
 const TAKWIM_SHEET = 'https://docs.google.com/spreadsheets/d/1qM_eL9WTjUGsJKdZMD9x1oPQUoftrEu19AO5YIcvNe0/edit?usp=sharing';
