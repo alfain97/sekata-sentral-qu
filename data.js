@@ -90,7 +90,7 @@ const TUGAS = {
   25: ['Setiausaha HEM', 'Guru Kelas 1 UPM', 'Ketua Penasihat Kelab Bahasa Inggeris', 'Penyelaras PPK'],
   26: ['Penyelaras Tahun 3', 'Guru Kelas 3 UPM', 'Timbalan Setiausaha Kokurikulum', 'Penyelaras Sukan dan Permainan', 'Penolong Setiausaha Kurikulum', 'Dokumentasi Sekolah'],
   27: ['Ketua Unit RMT', 'Ketua Penasihat Kelab Doktor Muda', 'KP Matematik', 'Juru Audit Dalaman', 'Admin Muka Buku Sekolah'],
-  28: ['Guru Kelas 2 UKM', 'Ketua Penasihat Pandu Puteri Tunas', 'Penolong Setiausaha Sekolah', 'Penyelaras Surau', 'Admin Tik Tok Sekolah'],
+  28: ['Guru Kelas 2 UKM', 'Ketua Penasihat Pandu Puteri Tunas', 'Penolong Setiausaha Sekolah', 'Penyelaras Surau'],
   29: ['Ketua Unit Susu RMT', 'Penyelaras Tahun 1', 'Guru Kelas 1 UMS', 'KP Pendidikan Seni Visual', 'Penyelaras Transisi'],
   30: ['Ketua Unit Bantuan Alat Tulis / Pakaian', 'Guru Kelas 6 UMS', 'Ketua Jurulatih Bola Sepak', 'Setiausaha PIBG'],
   31: ['Ketua Unit Kebersihan dan Keceriaan', 'Penyelaras Pemulihan'],
