@@ -22,7 +22,7 @@ const STAF = [
   ['Bahar bin Baba', 'Penyelaras Unit ICT · KP PJK', 'Guru Pagi'],
   ['Chin Kin Len', 'Ketua Panitia Bahasa Inggeris', 'Guru Pagi'],
   ['Effie Dina Suriana binti Basri', 'Penyelaras Prasekolah', 'Guru Pagi'],
-  ['Elivia binti Alfren Jalius', 'Setiausaha Kokurikulum', 'Guru Petang'],
+  ['Elevia binti Alfren Jalius', 'Setiausaha Kokurikulum', 'Guru Petang'],
   ['Hasanuddin bin Idjji', 'Guru (MT/PJ)', 'Guru Petang'],
   ['Hastute binti Mohd Yunus', 'Guru Prasekolah · Guru Perhubungan Luar', 'Guru Pagi'],
   ['Hasty Wida Yanti binti Bickel', 'Kaunselor', 'Guru Pagi'],
